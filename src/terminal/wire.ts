@@ -2,7 +2,13 @@ import { ROCKET, type Profile } from '../lib/rocketSpec'
 
 /** Pieza de un modelo en wireframe: segmentos (x,y,z, x,y,z...) y dirección de explosión. */
 export type WirePart = { name: string; segs: Float32Array; dir: [number, number, number] }
-export type WireModel = { id: string; name: string; parts: WirePart[]; radius: number; centerY: number }
+export type WireModel = {
+  id: string
+  name: string
+  parts: WirePart[]
+  radius: number
+  centerY: number
+}
 
 function lathe(profile: Profile, seg = 16, merEvery = 2): number[] {
   const out: number[] = []
@@ -63,9 +69,19 @@ export function rocketWire(): WireModel {
   ]
   for (let i = 0; i < ROCKET.fin.count; i++) {
     const a = (i / ROCKET.fin.count) * Math.PI * 2 + Math.PI / 4
-    parts.push({ name: `aleta-${i + 1}`, segs: new Float32Array(fin(i)), dir: [Math.cos(a), -0.2, Math.sin(a)] })
+    parts.push({
+      name: `aleta-${i + 1}`,
+      segs: new Float32Array(fin(i)),
+      dir: [Math.cos(a), -0.2, Math.sin(a)],
+    })
   }
-  rocketCache = { id: 'cohete-procedural', name: 'Cohete procedural', parts, radius: 0.9, centerY: 0.76 }
+  rocketCache = {
+    id: 'cohete-procedural',
+    name: 'Cohete procedural',
+    parts,
+    radius: 0.9,
+    centerY: 0.76,
+  }
   return rocketCache
 }
 
@@ -166,7 +182,10 @@ export async function gltfWire(id: string, name: string, url: string): Promise<W
         const pos = edges.getAttribute('position')
         const v = new THREE.Vector3()
         for (let i = 0; i < pos.count; i++) {
-          v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld).sub(center).multiplyScalar(norm)
+          v.fromBufferAttribute(pos, i)
+            .applyMatrix4(mesh.matrixWorld)
+            .sub(center)
+            .multiplyScalar(norm)
           segs.push(v.x, v.y, v.z)
         }
         edges.dispose()
@@ -174,7 +193,11 @@ export async function gltfWire(id: string, name: string, url: string): Promise<W
       total += segs.length
       const nc = new THREE.Box3().setFromObject(node).getCenter(new THREE.Vector3()).sub(center)
       const len = nc.length() || 1
-      parts.push({ name: node.name || 'pieza', segs: new Float32Array(segs), dir: [nc.x / len, nc.y / len, nc.z / len] })
+      parts.push({
+        name: node.name || 'pieza',
+        segs: new Float32Array(segs),
+        dir: [nc.x / len, nc.y / len, nc.z / len],
+      })
     }
     return total
   }

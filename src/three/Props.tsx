@@ -9,7 +9,11 @@ export function CoffeeMug() {
       <mesh position={[0, 0.085, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mat('#2a1a10', 0.2)}>
         <circleGeometry args={[0.031, 14]} />
       </mesh>
-      <mesh position={[0.04, 0.048, 0]} rotation={[0, 0, Math.PI / 2]} material={mat('#e9e2cf', 0.5)}>
+      <mesh
+        position={[0.04, 0.048, 0]}
+        rotation={[0, 0, Math.PI / 2]}
+        material={mat('#e9e2cf', 0.5)}
+      >
         <torusGeometry args={[0.02, 0.006, 6, 12, Math.PI]} />
       </mesh>
     </group>
@@ -20,11 +24,21 @@ export function Papers() {
   return (
     <group>
       {[0, 1, 2].map((i) => (
-        <mesh key={i} position={[i * 0.02, 0.002 + i * 0.002, i * 0.015]} rotation={[-Math.PI / 2, 0, i * 0.25 - 0.2]} receiveShadow material={mat(COLORS.paper, 0.95)}>
+        <mesh
+          key={i}
+          position={[i * 0.02, 0.002 + i * 0.002, i * 0.015]}
+          rotation={[-Math.PI / 2, 0, i * 0.25 - 0.2]}
+          receiveShadow
+          material={mat(COLORS.paper, 0.95)}
+        >
           <planeGeometry args={[0.21, 0.297]} />
         </mesh>
       ))}
-      <mesh position={[0.06, 0.012, 0.02]} rotation={[0, 0.6, Math.PI / 2]} material={mat('#c8a33a', 0.6)}>
+      <mesh
+        position={[0.06, 0.012, 0.02]}
+        rotation={[0, 0.6, Math.PI / 2]}
+        material={mat('#c8a33a', 0.6)}
+      >
         <cylinderGeometry args={[0.004, 0.004, 0.15, 6]} />
       </mesh>
     </group>

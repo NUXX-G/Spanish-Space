@@ -7,16 +7,34 @@ import { COLORS, mat } from './materials'
 type KeyDef = { code: string; w: number; color: string }
 
 const U = 0.03 // tamaño de una tecla (m)
-const row = (codes: string[], color = COLORS.keyLight): KeyDef[] => codes.map((code) => ({ code, w: 1, color }))
+const row = (codes: string[], color = COLORS.keyLight): KeyDef[] =>
+  codes.map((code) => ({ code, w: 1, color }))
 const fk = Array.from({ length: 10 }, (_, i) => `F${i + 1}`)
 
 /** Distribución de teclado (códigos de KeyboardEvent.code). */
 const LAYOUT: KeyDef[][] = [
   [{ code: 'Escape', w: 1.25, color: COLORS.red }, ...row(fk, COLORS.keyOrange)],
-  [...row(['Backquote', ...'1234567890'.split('').map((d) => `Digit${d}`), 'Minus', 'Equal']), { code: 'Backspace', w: 2, color: COLORS.keyDark }],
-  [{ code: 'Tab', w: 1.5, color: COLORS.keyDark }, ...row('QWERTYUIOP'.split('').map((c) => `Key${c}`)), ...row(['BracketLeft', 'BracketRight'])],
-  [{ code: 'CapsLock', w: 1.75, color: COLORS.keyDark }, ...row('ASDFGHJKL'.split('').map((c) => `Key${c}`)), ...row(['Semicolon']), { code: 'Enter', w: 2.25, color: COLORS.keyOrange }],
-  [{ code: 'ShiftLeft', w: 2.25, color: COLORS.keyDark }, ...row('ZXCVBNM'.split('').map((c) => `Key${c}`)), ...row(['Comma', 'Period', 'Slash']), { code: 'ShiftRight', w: 2.25, color: COLORS.keyDark }],
+  [
+    ...row(['Backquote', ...'1234567890'.split('').map((d) => `Digit${d}`), 'Minus', 'Equal']),
+    { code: 'Backspace', w: 2, color: COLORS.keyDark },
+  ],
+  [
+    { code: 'Tab', w: 1.5, color: COLORS.keyDark },
+    ...row('QWERTYUIOP'.split('').map((c) => `Key${c}`)),
+    ...row(['BracketLeft', 'BracketRight']),
+  ],
+  [
+    { code: 'CapsLock', w: 1.75, color: COLORS.keyDark },
+    ...row('ASDFGHJKL'.split('').map((c) => `Key${c}`)),
+    ...row(['Semicolon']),
+    { code: 'Enter', w: 2.25, color: COLORS.keyOrange },
+  ],
+  [
+    { code: 'ShiftLeft', w: 2.25, color: COLORS.keyDark },
+    ...row('ZXCVBNM'.split('').map((c) => `Key${c}`)),
+    ...row(['Comma', 'Period', 'Slash']),
+    { code: 'ShiftRight', w: 2.25, color: COLORS.keyDark },
+  ],
   [{ code: 'Space', w: 7, color: COLORS.keyLight }],
 ]
 const ARROWS: [string, number, number][] = [
@@ -96,10 +114,20 @@ export function Keyboard({ station }: { station: string }) {
   return (
     <group>
       {/* carcasa */}
-      <mesh position={[0, -0.008, 2.6 * U]} castShadow receiveShadow material={mat(COLORS.bakeliteDark)}>
+      <mesh
+        position={[0, -0.008, 2.6 * U]}
+        castShadow
+        receiveShadow
+        material={mat(COLORS.bakeliteDark)}
+      >
         <boxGeometry args={[width + 0.06, 0.03, 6.6 * U + 0.03]} />
       </mesh>
-      <instancedMesh ref={ref} args={[keyGeo, mat('#ffffff', 0.6), KEYS.length]} position={[0, 0.008, 0]} castShadow />
+      <instancedMesh
+        ref={ref}
+        args={[keyGeo, mat('#ffffff', 0.6), KEYS.length]}
+        position={[0, 0.008, 0]}
+        castShadow
+      />
     </group>
   )
 }

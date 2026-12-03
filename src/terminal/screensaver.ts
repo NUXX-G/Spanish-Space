@@ -28,13 +28,18 @@ const hangarSaver: Screensaver = (g) => {
   const model = rocketWire()
   g.text('BAHÍA DE MONTAJE 1', g.x, g.y, 'hi')
   g.text(model.name.toUpperCase(), g.x, g.y + g.lh, 'dim')
-  drawWire(g.ctx, model, { x: g.x, y: g.y + g.lh, w: g.w, h: g.h - g.lh * 2.5 }, {
-    yaw: g.time * 0.6,
-    pitch: 0.35,
-    explode: (Math.sin(g.time * 0.4) + 1) * 0.35,
-    color: g.pal.fg,
-    dim: g.pal.faint,
-  })
+  drawWire(
+    g.ctx,
+    model,
+    { x: g.x, y: g.y + g.lh, w: g.w, h: g.h - g.lh * 2.5 },
+    {
+      yaw: g.time * 0.6,
+      pitch: 0.35,
+      explode: (Math.sin(g.time * 0.4) + 1) * 0.35,
+      color: g.pal.fg,
+      dim: g.pal.faint,
+    },
+  )
   footer(g, 'PULSA PARA OPERAR')
 }
 
@@ -66,7 +71,9 @@ function scopeSaver(): Screensaver {
             ? Math.sin(t * 0.7) * 0.6 + Math.sin(t * 2.3) * 0.1
             : c === 1
               ? Math.sin(t * 1.4 + 1) * 0.5 * Math.cos(t * 0.3)
-              : Math.sin(t * 7) * 0.2 + (Math.sin(t * 0.9) > 0.92 ? 0.7 : 0) + Math.sin(t * 13) * 0.08
+              : Math.sin(t * 7) * 0.2 +
+                (Math.sin(t * 0.9) > 0.92 ? 0.7 : 0) +
+                Math.sin(t * 13) * 0.08
         const px = x + u * w
         const py = cy + (ch - 10) / 2 - v * (ch / 2 - 10)
         if (i === 0) ctx.moveTo(px, py)
@@ -75,12 +82,17 @@ function scopeSaver(): Screensaver {
       ctx.stroke()
       g.text(names[c]!, x + 6, cy + 4, 'inv', g.fontSize * 0.7)
     }
-    footer(g, `PAQUETES ${String(Math.floor(time * 20)).padStart(6, '0')} · RSSI -${92 + Math.floor(Math.sin(time) * 4)} dBm`)
+    footer(
+      g,
+      `PAQUETES ${String(Math.floor(time * 20)).padStart(6, '0')} · RSSI -${92 + Math.floor(Math.sin(time) * 4)} dBm`,
+    )
   }
 }
 
 function teletypeSaver(): Screensaver {
-  const text = logs.map((l) => `${l.fecha} ${l.titulo.toUpperCase()}\n${mdToTeletype(l.body)}\n`).join('\n')
+  const text = logs
+    .map((l) => `${l.fecha} ${l.titulo.toUpperCase()}\n${mdToTeletype(l.body)}\n`)
+    .join('\n')
   const lines = text.split('\n')
   return (g) => {
     const rows = Math.floor((g.h - g.lh) / g.lh)
@@ -94,7 +106,16 @@ function teletypeSaver(): Screensaver {
       rem -= l.length + 1
     }
     const start = Math.max(0, shown.length - rows)
-    shown.slice(start).forEach((l, i) => g.text(l.slice(0, Math.floor(g.w / g.cw)), g.x, g.y + i * g.lh, i === shown.length - start - 1 ? 'hi' : 'fg'))
+    shown
+      .slice(start)
+      .forEach((l, i) =>
+        g.text(
+          l.slice(0, Math.floor(g.w / g.cw)),
+          g.x,
+          g.y + i * g.lh,
+          i === shown.length - start - 1 ? 'hi' : 'fg',
+        ),
+      )
   }
 }
 
@@ -115,7 +136,12 @@ const vitalsSaver: Screensaver = (g) => {
     ctx.strokeRect(x + g.cw * 6, by + g.lh * 1.25, bw, g.lh * 0.7)
     ctx.fillStyle = pal.fg
     ctx.fillRect(x + g.cw * 6 + 3, by + g.lh * 1.25 + 3, (bw - 6) * coffee, g.lh * 0.7 - 6)
-    g.text(`${Math.round(coffee * 100)}%`, x + g.cw * 7 + bw, by + g.lh * 1.2, coffee < 0.2 ? 'blink' : 'fg')
+    g.text(
+      `${Math.round(coffee * 100)}%`,
+      x + g.cw * 7 + bw,
+      by + g.lh * 1.2,
+      coffee < 0.2 ? 'blink' : 'fg',
+    )
     // actividad de teclado
     ctx.strokeStyle = pal.fg
     ctx.beginPath()
@@ -123,7 +149,8 @@ const vitalsSaver: Screensaver = (g) => {
     for (let i = 0; i <= 120; i++) {
       const u = i / 120
       const tt = time * 2 - (1 - u) * 6 + k * 3
-      const v = Math.max(0, Math.sin(tt * 1.3) + Math.sin(tt * 4.1) * 0.4) * (Math.sin(tt * 17) * 0.5 + 0.5)
+      const v =
+        Math.max(0, Math.sin(tt * 1.3) + Math.sin(tt * 4.1) * 0.4) * (Math.sin(tt * 17) * 0.5 + 0.5)
       const px = x + u * w
       const py = mid - v * g.lh * 0.6
       if (i === 0) ctx.moveTo(px, py)
@@ -159,6 +186,8 @@ const missionSaver: Screensaver = (g) => {
       cur += wd + ' '
     }
     lines.push(cur)
-    lines.slice(0, Math.floor((g.y + g.h - top) / g.lh) - 1).forEach((l, i) => g.text(l, g.x, top + i * g.lh, 'dim'))
+    lines
+      .slice(0, Math.floor((g.y + g.h - top) / g.lh) - 1)
+      .forEach((l, i) => g.text(l, g.x, top + i * g.lh, 'dim'))
   }
 }

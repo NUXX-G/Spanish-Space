@@ -97,7 +97,11 @@ export default function RoomView() {
 
       {/* navegación por teclado: un botón por ordenador, visibles al recibir foco */}
       {!activeStation && (
-        <nav aria-label="Ordenadores de la sala" className="sr-only-focusable absolute bottom-16 left-1/2 flex -translate-x-1/2 gap-2" data-own-keys>
+        <nav
+          aria-label="Ordenadores de la sala"
+          className="sr-only-focusable absolute bottom-16 left-1/2 flex -translate-x-1/2 gap-2"
+          data-own-keys
+        >
           {stations.map((s) => (
             <button
               key={s.id}
@@ -114,7 +118,8 @@ export default function RoomView() {
       )}
       {activeStation && (
         <p className="sr-only">
-          Estás operando {activeStation.placard}. Escribe comandos y pulsa Intro. HELP lista los comandos. Escape vuelve a la sala.
+          Estás operando {activeStation.placard}. Escribe comandos y pulsa Intro. HELP lista los
+          comandos. Escape vuelve a la sala.
         </p>
       )}
     </div>

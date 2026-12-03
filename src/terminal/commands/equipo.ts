@@ -15,7 +15,10 @@ const equipo: Command = {
       return
     }
     const q = normalize(args.join(' '))
-    const start = Math.max(0, crew.findIndex((c) => normalize(c.id) === q || normalize(c.callsign) === q))
+    const start = Math.max(
+      0,
+      crew.findIndex((c) => normalize(c.id) === q || normalize(c.callsign) === q),
+    )
     openApp(dossierApp(start))
   },
 }

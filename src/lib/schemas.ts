@@ -1,6 +1,12 @@
 import { z } from 'zod'
 
-export const MissionStatus = z.enum(['DISEÑO', 'EN CONSTRUCCIÓN', 'PROBADO', 'FALLIDO', 'COMPLETADO'])
+export const MissionStatus = z.enum([
+  'DISEÑO',
+  'EN CONSTRUCCIÓN',
+  'PROBADO',
+  'FALLIDO',
+  'COMPLETADO',
+])
 export type MissionStatus = z.infer<typeof MissionStatus>
 
 export const MissionSchema = z.object({
@@ -108,7 +114,12 @@ export const FlightSchema = z.object({
   date: z.string(),
   missionId: z.string().optional(),
   site: z
-    .object({ lat: z.number(), lon: z.number(), alt: z.number().default(0), name: z.string().default('') })
+    .object({
+      lat: z.number(),
+      lon: z.number(),
+      alt: z.number().default(0),
+      name: z.string().default(''),
+    })
     .optional(),
   events: z.array(z.object({ t: z.number(), label: z.string() })).default([]),
   samples: z.array(SampleSchema).min(2, 'un vuelo necesita al menos 2 muestras'),

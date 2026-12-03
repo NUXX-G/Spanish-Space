@@ -27,7 +27,13 @@ function noiseBuffer(c: AudioContext, seconds: number): AudioBuffer {
   return buf
 }
 
-function burst(freq: number, q: number, dur: number, gain: number, type: BiquadFilterType = 'bandpass') {
+function burst(
+  freq: number,
+  q: number,
+  dur: number,
+  gain: number,
+  type: BiquadFilterType = 'bandpass',
+) {
   const c = ac()
   if (!c || !master) return
   const src = c.createBufferSource()
@@ -123,7 +129,10 @@ function startAmbience() {
   const chatter = () => {
     const n = 3 + Math.floor(Math.random() * 6)
     for (let i = 0; i < n; i++)
-      window.setTimeout(() => burst(900 + Math.random() * 900, 4, 0.12 + Math.random() * 0.2, 0.05), i * 140)
+      window.setTimeout(
+        () => burst(900 + Math.random() * 900, 4, 0.12 + Math.random() * 0.2, 0.05),
+        i * 140,
+      )
     burst(3000, 1, 0.08, 0.04) // squelch
     chatterTimer = window.setTimeout(chatter, 5000 + Math.random() * 9000)
   }

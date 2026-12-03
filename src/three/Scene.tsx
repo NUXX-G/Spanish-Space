@@ -1,7 +1,13 @@
 import { Suspense, useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import { Bloom, ChromaticAberration, EffectComposer, Noise, Vignette } from '@react-three/postprocessing'
+import {
+  Bloom,
+  ChromaticAberration,
+  EffectComposer,
+  Noise,
+  Vignette,
+} from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import * as THREE from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
@@ -41,7 +47,8 @@ function Lights() {
       a.color.lerp(alert ? RED : WARM, k)
       a.intensity += ((alert ? 2.2 + Math.sin(t * 9) * 1.6 : 2.6 * base * flick) - a.intensity) * k
     })
-    if (key.current) key.current.intensity += ((alert ? 0.4 : 1.1 * base) - key.current.intensity) * k
+    if (key.current)
+      key.current.intensity += ((alert ? 0.4 : 1.1 * base) - key.current.intensity) * k
     if (beacon.current) {
       beacon.current.intensity = alert ? 18 + Math.sin(t * 10) * 14 : 0
       beacon.current.position.set(Math.sin(t * 5) * 3, 4.2, Math.cos(t * 5) * 2 - 1)
@@ -73,10 +80,20 @@ function Lights() {
         shadow-camera-bottom={-4}
       />
       {/* resplandor de la pantalla de pared sobre la sala */}
-      <rectAreaLight args={['#a8d8e0', 2.2, 7, 3]} position={[0, 3.05, WALL_Z + 0.3]} rotation={[0, 0, 0]} />
+      <rectAreaLight
+        args={['#a8d8e0', 2.2, 7, 3]}
+        position={[0, 3.05, WALL_Z + 0.3]}
+        rotation={[0, 0, 0]}
+      />
       {/* resplandor verde de los monitores */}
       {[-1.85, 1.85].map((x) => (
-        <pointLight key={x} position={[x, 1.2, 0.35]} color="#4dff8c" intensity={0.6} distance={2.2} />
+        <pointLight
+          key={x}
+          position={[x, 1.2, 0.35]}
+          color="#4dff8c"
+          intensity={0.6}
+          distance={2.2}
+        />
       ))}
       <pointLight ref={beacon} color="#ff2a12" intensity={0} distance={14} />
     </>
@@ -88,8 +105,18 @@ function Effects() {
   const focused = useMission((s) => s.active !== null)
   return (
     <EffectComposer multisampling={quality === 'high' ? 2 : 0}>
-      <Bloom mipmapBlur luminanceThreshold={0.85} luminanceSmoothing={0.2} intensity={focused ? 0.45 : 0.9} radius={0.7} />
-      <ChromaticAberration offset={new THREE.Vector2(0.0005, 0.0004)} radialModulation={false} modulationOffset={0} />
+      <Bloom
+        mipmapBlur
+        luminanceThreshold={0.85}
+        luminanceSmoothing={0.2}
+        intensity={focused ? 0.45 : 0.9}
+        radius={0.7}
+      />
+      <ChromaticAberration
+        offset={new THREE.Vector2(0.0005, 0.0004)}
+        radialModulation={false}
+        modulationOffset={0}
+      />
       <Noise premultiply blendFunction={BlendFunction.SCREEN} opacity={0.05} />
       <Vignette eskil={false} offset={0.25} darkness={0.7} />
     </EffectComposer>
@@ -134,7 +161,12 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
     >
       <color attach="background" args={['#101311']} />
       <fog attach="fog" args={['#101311', 9, 22]} />
-      <PerformanceMonitor onDecline={() => setQuality('low')} onIncline={() => setQuality('high')} flipflops={3} onFallback={() => setQuality('low')} />
+      <PerformanceMonitor
+        onDecline={() => setQuality('low')}
+        onIncline={() => setQuality('high')}
+        flipflops={3}
+        onFallback={() => setQuality('low')}
+      />
       <Suspense fallback={null}>
         <SceneContent />
       </Suspense>

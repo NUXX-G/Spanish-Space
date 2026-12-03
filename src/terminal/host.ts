@@ -33,9 +33,7 @@ export const allTerminals = () => [...terminals.values()]
 export const fontsReady: Promise<void> =
   typeof document === 'undefined'
     ? Promise.resolve()
-    : Promise.all([
-        document.fonts.load('34px VT323'),
-      ]).then(
+    : Promise.all([document.fonts.load('34px VT323')]).then(
         () => undefined,
         () => undefined,
       )

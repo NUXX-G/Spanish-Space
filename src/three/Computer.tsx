@@ -46,21 +46,40 @@ function CrtHousing() {
         </mesh>
       ))}
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * (SCREEN.w / 2 + 0.018), SCREEN.y, 0.046]} material={mat(COLORS.bakeliteDark)}>
+        <mesh
+          key={s}
+          position={[s * (SCREEN.w / 2 + 0.018), SCREEN.y, 0.046]}
+          material={mat(COLORS.bakeliteDark)}
+        >
           <boxGeometry args={[0.036, SCREEN.h + 0.07, 0.016]} />
         </mesh>
       ))}
       {/* trasera troncopiramidal */}
-      <mesh position={[0, SCREEN.y + 0.01, -0.22]} rotation={[Math.PI / 2, Math.PI / 4, 0]} castShadow material={mat(COLORS.bakelite)}>
+      <mesh
+        position={[0, SCREEN.y + 0.01, -0.22]}
+        rotation={[Math.PI / 2, Math.PI / 4, 0]}
+        castShadow
+        material={mat(COLORS.bakelite)}
+      >
         <cylinderGeometry args={[0.38, 0.24, 0.36, 4, 1]} />
       </mesh>
       {/* peana */}
-      <mesh position={[0, 0.025, -0.1]} castShadow receiveShadow material={mat(COLORS.gunmetal, 0.6, 0.3)}>
+      <mesh
+        position={[0, 0.025, -0.1]}
+        castShadow
+        receiveShadow
+        material={mat(COLORS.gunmetal, 0.6, 0.3)}
+      >
         <boxGeometry args={[0.4, 0.05, 0.36]} />
       </mesh>
       {/* mandos */}
       {[0.2, 0.25].map((x) => (
-        <mesh key={x} position={[x, SCREEN.y - SCREEN.h / 2 - 0.05, 0.05]} rotation={[Math.PI / 2, 0, 0]} material={mat(COLORS.black, 0.5)}>
+        <mesh
+          key={x}
+          position={[x, SCREEN.y - SCREEN.h / 2 - 0.05, 0.05]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={mat(COLORS.black, 0.5)}
+        >
           <cylinderGeometry args={[0.014, 0.016, 0.02, 10]} />
         </mesh>
       ))}
@@ -173,7 +192,10 @@ export function Computer({ station }: { station: Station }) {
             onPointerUp={onScreen('up')}
           />
           {/* placa del puesto */}
-          <mesh position={[-0.08, SCREEN.y - SCREEN.h / 2 - 0.05, 0.042]} material={mat('#23261f', 0.4, 0.4)}>
+          <mesh
+            position={[-0.08, SCREEN.y - SCREEN.h / 2 - 0.05, 0.042]}
+            material={mat('#23261f', 0.4, 0.4)}
+          >
             <boxGeometry args={[0.3, 0.032, 0.004]} />
           </mesh>
           <Text
@@ -199,7 +221,14 @@ export function Computer({ station }: { station: Station }) {
           <mesh material={mat('#1b1e18', 0.5)}>
             <boxGeometry args={[0.66, 0.11, 0.012]} />
           </mesh>
-          <Text font={FONT_PLACARD} fontSize={0.04} color="#ffd88a" position={[0, 0, 0.007]} anchorX="center" anchorY="middle">
+          <Text
+            font={FONT_PLACARD}
+            fontSize={0.04}
+            color="#ffd88a"
+            position={[0, 0, 0.007]}
+            anchorX="center"
+            anchorY="middle"
+          >
             {station.placard}
           </Text>
         </group>

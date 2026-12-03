@@ -17,7 +17,12 @@ const help: Command = {
       } else print(`  ${pad(c.usage ?? c.name, 22)} ${c.summary}`)
     }
     print('')
-    print(narrow ? 'TAB autocompleta · FLECHAS historial' : 'TAB autocompleta · FLECHAS historial · ESC vuelve a la sala', 'dim')
+    print(
+      narrow
+        ? 'TAB autocompleta · FLECHAS historial'
+        : 'TAB autocompleta · FLECHAS historial · ESC vuelve a la sala',
+      'dim',
+    )
   },
 }
 export default help

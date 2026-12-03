@@ -8,13 +8,19 @@ import { COLORS, mat } from './materials'
 function useRocketGeometry() {
   return useMemo(() => {
     const lathe = (p: readonly (readonly [number, number])[], seg = 20) =>
-      new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), seg)
+      new THREE.LatheGeometry(
+        p.map(([r, y]) => new THREE.Vector2(r, y)),
+        seg,
+      )
     const finShape = new THREE.Shape()
     const o = ROCKET.fin.outline
     finShape.moveTo(o[0]![0], o[0]![1])
     for (const [r, y] of o.slice(1)) finShape.lineTo(r, y)
     finShape.closePath()
-    const fin = new THREE.ExtrudeGeometry(finShape, { depth: ROCKET.fin.thickness, bevelEnabled: false })
+    const fin = new THREE.ExtrudeGeometry(finShape, {
+      depth: ROCKET.fin.thickness,
+      bevelEnabled: false,
+    })
     fin.translate(0, 0, -ROCKET.fin.thickness / 2)
     return {
       nozzle: lathe(ROCKET.nozzle),
@@ -49,15 +55,24 @@ export function RocketMesh() {
   )
 }
 
-const flameMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.2, 0.6), toneMapped: false, transparent: true, opacity: 0.95 })
-const coreMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 5, 3.5), toneMapped: false })
+const flameMat = new THREE.MeshBasicMaterial({
+  color: new THREE.Color(4, 2.2, 0.6),
+  toneMapped: false,
+  transparent: true,
+  opacity: 0.95,
+})
+const coreMat = new THREE.MeshBasicMaterial({
+  color: new THREE.Color(6, 5, 3.5),
+  toneMapped: false,
+})
 
 /** Llama de la tobera que parpadea. */
 export function Flame({ scale = 1 }: { scale?: number }) {
   const ref = useRef<THREE.Group>(null)
   useFrame((s) => {
     if (!ref.current) return
-    const f = 1 + Math.sin(s.clock.elapsedTime * 50) * 0.12 + Math.sin(s.clock.elapsedTime * 31) * 0.08
+    const f =
+      1 + Math.sin(s.clock.elapsedTime * 50) * 0.12 + Math.sin(s.clock.elapsedTime * 31) * 0.08
     ref.current.scale.set(scale, scale * f, scale)
   })
   return (
@@ -74,10 +89,22 @@ export function Flame({ scale = 1 }: { scale?: number }) {
 
 const SMOKE = 160
 /** Humo de partículas instanciadas: nacen en la tobera y se expanden. */
-export function Smoke({ emitter, count = SMOKE }: { emitter: React.RefObject<THREE.Object3D | null>; count?: number }) {
+export function Smoke({
+  emitter,
+  count = SMOKE,
+}: {
+  emitter: React.RefObject<THREE.Object3D | null>
+  count?: number
+}) {
   const ref = useRef<THREE.InstancedMesh>(null)
   const parts = useMemo(
-    () => Array.from({ length: count }, () => ({ p: new THREE.Vector3(0, -100, 0), v: new THREE.Vector3(), age: 99, life: 2 + Math.random() * 2 })),
+    () =>
+      Array.from({ length: count }, () => ({
+        p: new THREE.Vector3(0, -100, 0),
+        v: new THREE.Vector3(),
+        age: 99,
+        life: 2 + Math.random() * 2,
+      })),
     [count],
   )
   const dummy = useMemo(() => new THREE.Object3D(), [])
@@ -115,7 +142,13 @@ export function Smoke({ emitter, count = SMOKE }: { emitter: React.RefObject<THR
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, count]} frustumCulled={false}>
       <icosahedronGeometry args={[1, 0]} />
-      <meshStandardMaterial color="#cfc8bb" roughness={1} transparent opacity={0.55} depthWrite={false} />
+      <meshStandardMaterial
+        color="#cfc8bb"
+        roughness={1}
+        transparent
+        opacity={0.55}
+        depthWrite={false}
+      />
     </instancedMesh>
   )
 }

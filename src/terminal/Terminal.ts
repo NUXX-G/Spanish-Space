@@ -168,7 +168,10 @@ export class Terminal {
         bootApp(this, () => {
           this.closeApp()
           this.print(`CK-OS 1.0 · ${this.station.placard}`, 'hi')
-          this.print('Escribe HELP para ver los comandos. F1–F10 o clic en la barra inferior.', 'dim')
+          this.print(
+            'Escribe HELP para ver los comandos. F1–F10 o clic en la barra inferior.',
+            'dim',
+          )
           this.print('')
           void this.exec(this.station.defaultProgram, false)
         }),
@@ -520,7 +523,11 @@ export class Terminal {
     }
     for (const l of this.lines) pushWrapped(l)
     const typing = this.queue[0]
-    if (typing) pushWrapped({ text: typing.line.text.slice(0, Math.floor(typing.shown)), style: typing.line.style })
+    if (typing)
+      pushWrapped({
+        text: typing.line.text.slice(0, Math.floor(typing.shown)),
+        style: typing.line.style,
+      })
     const showPrompt = !this.queue.length && !this.busy
     const blinkOn = Math.floor(this.time * 2.2) % 2 === 0
     if (showPrompt) {
@@ -537,10 +544,21 @@ export class Terminal {
       const last = visual[visual.length - 1]!
       const row = end - 1 - start
       ctx.fillStyle = this.pal.hi
-      ctx.fillRect(x + last.text.length * this.cw + 2, y + row * lh + lh * 0.12, this.cw * 0.9, lh * 0.78)
+      ctx.fillRect(
+        x + last.text.length * this.cw + 2,
+        y + row * lh + lh * 0.12,
+        this.cw * 0.9,
+        lh * 0.78,
+      )
     }
     if (this.scroll > 0) {
-      g.text(`+${this.scroll} LÍNEAS ABAJO (AV PÁG)`, x + w - 520, y + h - lh, 'inv', this.fontSize * 0.7)
+      g.text(
+        `+${this.scroll} LÍNEAS ABAJO (AV PÁG)`,
+        x + w - 520,
+        y + h - lh,
+        'inv',
+        this.fontSize * 0.7,
+      )
     }
   }
 
@@ -578,7 +596,12 @@ export class Terminal {
   private drawLaunch(g: Gfx, phase: string, countdown: number) {
     const { ctx, x, y, w, h, pal } = g
     const big = Math.min(h * 0.55, w * 0.3)
-    const label = phase === 'countdown' ? `T-${String(countdown).padStart(2, '0')}` : phase === 'liftoff' ? 'DESPEGUE' : 'SEGUIMIENTO'
+    const label =
+      phase === 'countdown'
+        ? `T-${String(countdown).padStart(2, '0')}`
+        : phase === 'liftoff'
+          ? 'DESPEGUE'
+          : 'SEGUIMIENTO'
     ctx.strokeStyle = pal.fg
     ctx.lineWidth = 4
     ctx.strokeRect(x + 6, y + 6, w - 12, h - 12)
@@ -594,8 +617,12 @@ export class Terminal {
     ctx.shadowBlur = 0
     const sub =
       phase === 'countdown'
-        ? countdown > 3 ? 'TODOS LOS PUESTOS: CONFIRMEN ESTADO' : 'IGNICIÓN'
-        : phase === 'liftoff' ? 'LA TORRE QUEDA LIBRE' : 'TRAYECTORIA NOMINAL'
+        ? countdown > 3
+          ? 'TODOS LOS PUESTOS: CONFIRMEN ESTADO'
+          : 'IGNICIÓN'
+        : phase === 'liftoff'
+          ? 'LA TORRE QUEDA LIBRE'
+          : 'TRAYECTORIA NOMINAL'
     g.text(sub, x + (w - sub.length * this.cw) / 2, y + h - this.lh * 2.4, 'blink')
   }
 }

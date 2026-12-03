@@ -20,7 +20,10 @@ function framing(id: string, cam: THREE.PerspectiveCamera): Pose | null {
   const wFit = SCREEN.w / 0.8 / (2 * tan * cam.aspect)
   const dist = Math.max(hFit, wFit)
   const up = new THREE.Vector3(0, 1, 0)
-  const pos = center.clone().addScaledVector(normal, dist).addScaledVector(up, dist * 0.26)
+  const pos = center
+    .clone()
+    .addScaledVector(normal, dist)
+    .addScaledVector(up, dist * 0.26)
   const target = center.clone().addScaledVector(up, -SCREEN.h * 0.3)
   return { pos, target }
 }
@@ -77,7 +80,10 @@ export function CameraRig() {
     look.current.copy(p.target)
     camera.lookAt(look.current.x + px * 0.4, look.current.y + py * 0.3, look.current.z)
     const st = useMission.getState()
-    if (!st.reducedMotion && (st.launch === 'liftoff' || (st.launch === 'countdown' && st.countdown <= 2))) {
+    if (
+      !st.reducedMotion &&
+      (st.launch === 'liftoff' || (st.launch === 'countdown' && st.countdown <= 2))
+    ) {
       const t = state.clock.elapsedTime
       const amp = st.launch === 'liftoff' ? 0.012 : 0.004
       camera.position.x += Math.sin(t * 47) * amp

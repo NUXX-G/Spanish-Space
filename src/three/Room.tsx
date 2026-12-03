@@ -43,7 +43,16 @@ function useTrenchScreen() {
     g.fillRect(0, 0, 256, 192)
     g.fillStyle = '#4ff08a'
     g.font = '18px VT323, monospace'
-    const lines = ['GO/NO-GO', 'RETRO ...... GO', 'FIDO ....... GO', 'GUIDO ...... GO', 'EECOM ...... GO', 'NETWORK .... GO', 'RECOVERY ... GO', 'T-00:10:00']
+    const lines = [
+      'GO/NO-GO',
+      'RETRO ...... GO',
+      'FIDO ....... GO',
+      'GUIDO ...... GO',
+      'EECOM ...... GO',
+      'NETWORK .... GO',
+      'RECOVERY ... GO',
+      'T-00:10:00',
+    ]
     lines.forEach((l, i) => g.fillText(l, 14, 26 + i * 21))
     const t = new THREE.CanvasTexture(c)
     t.colorSpace = THREE.SRGBColorSpace
@@ -62,7 +71,12 @@ function TrenchConsole({ x, screen }: { x: number; screen: THREE.Texture }) {
       <mesh position={[0, 0.74, 0]} material={mat(COLORS.bakelite, 0.7)}>
         <boxGeometry args={[1.54, 0.04, 0.84]} />
       </mesh>
-      <mesh position={[0, 1.05, -0.28]} rotation={[-0.25, 0, 0]} castShadow material={mat(COLORS.bakelite)}>
+      <mesh
+        position={[0, 1.05, -0.28]}
+        rotation={[-0.25, 0, 0]}
+        castShadow
+        material={mat(COLORS.bakelite)}
+      >
         <boxGeometry args={[1.4, 0.58, 0.22]} />
       </mesh>
       {[-0.38, 0.38].map((sx) => (
@@ -82,7 +96,10 @@ function TrenchConsole({ x, screen }: { x: number; screen: THREE.Texture }) {
 export function Room() {
   const floor = useFloorTexture()
   const screen = useTrenchScreen()
-  const panels = useMemo(() => Array.from({ length: 14 }, (_, i) => -ROOM.w / 2 + 0.6 + i * 1.12), [])
+  const panels = useMemo(
+    () => Array.from({ length: 14 }, (_, i) => -ROOM.w / 2 + 0.6 + i * 1.12),
+    [],
+  )
   return (
     <Slot name="room">
       <group>
@@ -98,11 +115,21 @@ export function Room() {
         {/* paredes laterales con paneles verticales */}
         {[-1, 1].map((s) => (
           <group key={s}>
-            <mesh position={[(s * ROOM.w) / 2, ROOM.h / 2, (ROOM.back + WALL_Z) / 2]} rotation={[0, -s * Math.PI / 2, 0]} receiveShadow material={mat(COLORS.wall, 0.95)}>
+            <mesh
+              position={[(s * ROOM.w) / 2, ROOM.h / 2, (ROOM.back + WALL_Z) / 2]}
+              rotation={[0, (-s * Math.PI) / 2, 0]}
+              receiveShadow
+              material={mat(COLORS.wall, 0.95)}
+            >
               <planeGeometry args={[ROOM.back - WALL_Z, ROOM.h]} />
             </mesh>
             {panels.slice(0, 11).map((_, i) => (
-              <mesh key={i} position={[(s * ROOM.w) / 2 - s * 0.03, 1.2, WALL_Z + 0.6 + i * 1.12]} rotation={[0, -s * Math.PI / 2, 0]} material={mat(COLORS.wallPanel, 0.9)}>
+              <mesh
+                key={i}
+                position={[(s * ROOM.w) / 2 - s * 0.03, 1.2, WALL_Z + 0.6 + i * 1.12]}
+                rotation={[0, (-s * Math.PI) / 2, 0]}
+                material={mat(COLORS.wallPanel, 0.9)}
+              >
                 <boxGeometry args={[1.04, 2.2, 0.04]} />
               </mesh>
             ))}
@@ -114,11 +141,19 @@ export function Room() {
             <boxGeometry args={[1.04, 1.6, 0.04]} />
           </mesh>
         ))}
-        <mesh position={[0, ROOM.h / 2, ROOM.back]} rotation={[0, Math.PI, 0]} material={mat(COLORS.wall, 0.95)}>
+        <mesh
+          position={[0, ROOM.h / 2, ROOM.back]}
+          rotation={[0, Math.PI, 0]}
+          material={mat(COLORS.wall, 0.95)}
+        >
           <planeGeometry args={[ROOM.w, ROOM.h]} />
         </mesh>
         {/* techo */}
-        <mesh position={[0, ROOM.h, (ROOM.back + WALL_Z) / 2]} rotation={[Math.PI / 2, 0, 0]} material={mat(COLORS.ceiling, 1)}>
+        <mesh
+          position={[0, ROOM.h, (ROOM.back + WALL_Z) / 2]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={mat(COLORS.ceiling, 1)}
+        >
           <planeGeometry args={[ROOM.w, ROOM.back - WALL_Z]} />
         </mesh>
         {/* luminarias fluorescentes */}

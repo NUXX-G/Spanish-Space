@@ -1,9 +1,6 @@
 /** Mayúsculas y sin tildes, para comparar comandos e ids. */
 export function normalize(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toUpperCase()
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()
 }
 
 /** Ajuste de línea por palabras a `cols` columnas. */
@@ -26,7 +23,8 @@ export function wrap(text: string, cols: number): string[] {
   return out.length ? out : ['']
 }
 
-export const pad = (s: string, n: number) => (s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length))
+export const pad = (s: string, n: number) =>
+  s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length)
 
 /** Markdown → texto plano de teletipo (títulos, listas, código). */
 export function mdToTeletype(md: string): string {

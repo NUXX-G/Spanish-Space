@@ -33,7 +33,8 @@ function useHoverCursor() {
 function Lever({ on, onToggle, text }: { on: boolean; onToggle: () => void; text: string }) {
   const lever = useRef<THREE.Group>(null)
   useFrame(() => {
-    if (lever.current) lever.current.rotation.x += ((on ? -0.6 : 0.6) - lever.current.rotation.x) * 0.3
+    if (lever.current)
+      lever.current.rotation.x += ((on ? -0.6 : 0.6) - lever.current.rotation.x) * 0.3
   })
   return (
     <group
@@ -48,7 +49,11 @@ function Lever({ on, onToggle, text }: { on: boolean; onToggle: () => void; text
         <cylinderGeometry args={[0.022, 0.022, 0.012, 12]} />
       </mesh>
       <group ref={lever}>
-        <mesh position={[0, 0, 0.035]} rotation={[Math.PI / 2, 0, 0]} material={mat('#d8d8d0', 0.25, 0.9)}>
+        <mesh
+          position={[0, 0, 0.035]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={mat('#d8d8d0', 0.25, 0.9)}
+        >
           <cylinderGeometry args={[0.005, 0.008, 0.07, 8]} />
         </mesh>
       </group>
@@ -94,7 +99,9 @@ function LaunchButton() {
   const btn = useRef<THREE.Mesh>(null)
   const [pressed, setPressed] = useState(0)
   useFrame((_, dt) => {
-    if (cover.current) cover.current.rotation.x += ((coverOpen ? -1.9 : 0) - cover.current.rotation.x) * Math.min(1, dt * 10)
+    if (cover.current)
+      cover.current.rotation.x +=
+        ((coverOpen ? -1.9 : 0) - cover.current.rotation.x) * Math.min(1, dt * 10)
     if (btn.current) {
       const p = Math.max(0, pressed - dt * 3)
       if (p !== pressed) setPressed(p)
@@ -109,7 +116,12 @@ function LaunchButton() {
         <boxGeometry args={[0.16, 0.16, 0.01]} />
       </mesh>
       {[-0.05, 0, 0.05].map((x) => (
-        <mesh key={x} position={[x, 0, 0.006]} rotation={[0, 0, 0.785]} material={mat(COLORS.black, 0.8)}>
+        <mesh
+          key={x}
+          position={[x, 0, 0.006]}
+          rotation={[0, 0, 0.785]}
+          material={mat(COLORS.black, 0.8)}
+        >
           <boxGeometry args={[0.016, 0.22, 0.002]} />
         </mesh>
       ))}
@@ -133,7 +145,13 @@ function LaunchButton() {
         }}
       >
         <cylinderGeometry args={[0.038, 0.04, 0.03, 20]} />
-        <meshStandardMaterial color="#c2241a" emissive={new THREE.Color(...(glow as [number, number, number]))} emissiveIntensity={0.6} toneMapped={false} roughness={0.35} />
+        <meshStandardMaterial
+          color="#c2241a"
+          emissive={new THREE.Color(...(glow as [number, number, number]))}
+          emissiveIntensity={0.6}
+          toneMapped={false}
+          roughness={0.35}
+        />
       </mesh>
       {/* tapa con bisagra arriba */}
       <group position={[0, 0.06, 0.03]} ref={cover}>
@@ -149,7 +167,9 @@ function LaunchButton() {
           <meshStandardMaterial color="#e8402c" transparent opacity={0.55} roughness={0.15} />
         </mesh>
       </group>
-      <group position={[0, -0.1, 0.002]}>{label(coverOpen ? 'ARMADO' : 'LAUNCH', 0.016, coverOpen ? '#ff8a6a' : '#e6dcc0')}</group>
+      <group position={[0, -0.1, 0.002]}>
+        {label(coverOpen ? 'ARMADO' : 'LAUNCH', 0.016, coverOpen ? '#ff8a6a' : '#e6dcc0')}
+      </group>
     </group>
   )
 }

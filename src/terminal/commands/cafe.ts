@@ -20,7 +20,10 @@ const cafe: Command = {
   hidden: true,
   run({ print, teletype }) {
     print(MUG, 'hi')
-    teletype('\nRELLENANDO TAZA... HECHO.\nCONSUMO DE LA SALA: 3 CAFÉS POR CUENTA ATRÁS. VALOR NOMINAL.', 40)
+    teletype(
+      '\nRELLENANDO TAZA... HECHO.\nCONSUMO DE LA SALA: 3 CAFÉS POR CUENTA ATRÁS. VALOR NOMINAL.',
+      40,
+    )
   },
 }
 export default cafe

@@ -46,7 +46,9 @@ async function fetchJson(path: string): Promise<unknown> {
 let modelsPromise: Promise<ModelEntry[]> | null = null
 export function loadModels(): Promise<ModelEntry[]> {
   modelsPromise ??= fetchJson('models/manifest.json')
-    .then((d) => validate(ModelManifestSchema, d, 'public/models/manifest.json', { models: [] }).models)
+    .then(
+      (d) => validate(ModelManifestSchema, d, 'public/models/manifest.json', { models: [] }).models,
+    )
     .catch((e: unknown) => {
       console.error('[CK-OS] No se pudo leer public/models/manifest.json:', e)
       return []
@@ -58,7 +60,8 @@ let flightsPromise: Promise<FlightEntry[]> | null = null
 export function loadFlightIndex(): Promise<FlightEntry[]> {
   flightsPromise ??= fetchJson('flights/manifest.json')
     .then(
-      (d) => validate(FlightManifestSchema, d, 'public/flights/manifest.json', { flights: [] }).flights,
+      (d) =>
+        validate(FlightManifestSchema, d, 'public/flights/manifest.json', { flights: [] }).flights,
     )
     .catch((e: unknown) => {
       console.error('[CK-OS] No se pudo leer public/flights/manifest.json:', e)

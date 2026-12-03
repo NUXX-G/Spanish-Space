@@ -82,14 +82,17 @@ export function bootApp(term: Terminal, done: () => void): App {
           const k = Math.min(64, Math.floor(((t - at) / 0.9) * 64))
           s = `${text} ${String(k).padStart(3, '0')}K${k >= 64 ? ' OK' : ''}`
         }
-        if (text === 'CARGANDO CK-OS') s += ' ' + '.'.repeat(Math.min(12, Math.floor((t - at) * 10)))
+        if (text === 'CARGANDO CK-OS')
+          s += ' ' + '.'.repeat(Math.min(12, Math.floor((t - at) * 10)))
         g.text(s, g.x, g.y + row * g.lh, style)
         row++
       }
       if (t > 2.9) {
         row++
         const bw = Math.max(...banner.map((b) => b.length)) * g.cw
-        banner.forEach((b, i) => g.text(b, g.x + Math.max(0, (g.w - bw) / 2), g.y + (row + i) * g.lh * 0.82, 'hi'))
+        banner.forEach((b, i) =>
+          g.text(b, g.x + Math.max(0, (g.w - bw) / 2), g.y + (row + i) * g.lh * 0.82, 'hi'),
+        )
         row += banner.length
       }
       g.text('PULSA CUALQUIER TECLA PARA CONTINUAR', g.x, g.y + g.h - g.lh, 'blink')

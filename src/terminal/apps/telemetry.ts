@@ -191,7 +191,11 @@ export function telemetryApp(flight: Flight, simulated = false): App {
       return false
     },
     pointer(type, x, y) {
-      const inTl = x >= timeline.x && x <= timeline.x + timeline.w && y >= timeline.y - 20 && y <= timeline.y + timeline.h + 20
+      const inTl =
+        x >= timeline.x &&
+        x <= timeline.x + timeline.w &&
+        y >= timeline.y - 20 &&
+        y <= timeline.y + timeline.h + 20
       if (type === 'down' && inTl) {
         seeking = true
         seekTo(x)
@@ -248,9 +252,39 @@ export function telemetryApp(flight: Flight, simulated = false): App {
       const cx = x + colW
       const cw = w - colW
       const ch = (h - lh * 4.4) / 3
-      chart(g, { x: cx, y: top, w: cw, h: ch - 8 }, tr, tr.alt, 0, tr.maxAlt * 1.05, idx, 'ALTITUD', 'm')
-      chart(g, { x: cx, y: top + ch, w: cw, h: ch - 8 }, tr, tr.vel, tr.minVel * 1.1, tr.maxVel * 1.1, idx, 'VELOCIDAD', 'm/s')
-      chart(g, { x: cx, y: top + ch * 2, w: cw, h: ch - 8 }, tr, tr.acc, Math.min(0, tr.minAcc), tr.maxAcc * 1.05, idx, 'ACEL. Z', 'm/s²')
+      chart(
+        g,
+        { x: cx, y: top, w: cw, h: ch - 8 },
+        tr,
+        tr.alt,
+        0,
+        tr.maxAlt * 1.05,
+        idx,
+        'ALTITUD',
+        'm',
+      )
+      chart(
+        g,
+        { x: cx, y: top + ch, w: cw, h: ch - 8 },
+        tr,
+        tr.vel,
+        tr.minVel * 1.1,
+        tr.maxVel * 1.1,
+        idx,
+        'VELOCIDAD',
+        'm/s',
+      )
+      chart(
+        g,
+        { x: cx, y: top + ch * 2, w: cw, h: ch - 8 },
+        tr,
+        tr.acc,
+        Math.min(0, tr.minAcc),
+        tr.maxAcc * 1.05,
+        idx,
+        'ACEL. Z',
+        'm/s²',
+      )
 
       // línea de tiempo con eventos
       timeline = { x, y: y + h - lh * 2.1, w, h: 10 }
@@ -270,7 +304,13 @@ export function telemetryApp(flight: Flight, simulated = false): App {
           lastLabelX = ex
         }
       }
-      g.text('ESPACIO PLAY/PAUSA · FLECHAS BUSCAR · +/- VELOCIDAD · R REINICIAR · ESC', x, y + h - lh * 0.95, 'dim', g.fontSize * 0.72)
+      g.text(
+        'ESPACIO PLAY/PAUSA · FLECHAS BUSCAR · +/- VELOCIDAD · R REINICIAR · ESC',
+        x,
+        y + h - lh * 0.95,
+        'dim',
+        g.fontSize * 0.72,
+      )
     },
     dispose() {
       useMission.getState().setFlightTime(time)

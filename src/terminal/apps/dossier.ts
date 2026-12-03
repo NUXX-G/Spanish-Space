@@ -13,13 +13,15 @@ export function dossierApp(start: number): App {
     },
     key(k) {
       if (k.key === 'ArrowRight' || k.key === 'ArrowDown') idx = (idx + 1) % crew.length
-      else if (k.key === 'ArrowLeft' || k.key === 'ArrowUp') idx = (idx - 1 + crew.length) % crew.length
+      else if (k.key === 'ArrowLeft' || k.key === 'ArrowUp')
+        idx = (idx - 1 + crew.length) % crew.length
       else return false
       t = 0
       return true
     },
     pointer(type, x) {
-      if (type === 'down') idx = x > 640 ? (idx + 1) % crew.length : (idx - 1 + crew.length) % crew.length
+      if (type === 'down')
+        idx = x > 640 ? (idx + 1) % crew.length : (idx - 1 + crew.length) % crew.length
     },
     describe: () => {
       const c = crew[idx]!
@@ -32,7 +34,12 @@ export function dossierApp(start: number): App {
       ctx.strokeStyle = pal.fg
       ctx.lineWidth = 3
       ctx.strokeRect(x, y, w, h - lh * 1.3)
-      g.text(`FICHA DE OPERADOR ${String(idx + 1).padStart(2, '0')}/${String(crew.length).padStart(2, '0')}`, x + 16, y + 12, 'inv')
+      g.text(
+        `FICHA DE OPERADOR ${String(idx + 1).padStart(2, '0')}/${String(crew.length).padStart(2, '0')}`,
+        x + 16,
+        y + 12,
+        'inv',
+      )
       g.text('EQUIPO DE TIERRA', x + w - 16 - 17 * g.cw, y + 12, 'dim')
       // foto: silueta vectorial con casco de radio
       const px = x + 24
@@ -56,7 +63,8 @@ export function dossierApp(start: number): App {
       g.text(c.callsign, px, py + ph + 8, 'hi')
       // datos
       const dx = px + pw + 34
-      const typed = (s: string, delay: number) => s.slice(0, Math.max(0, Math.floor((t - delay) * 80)))
+      const typed = (s: string, delay: number) =>
+        s.slice(0, Math.max(0, Math.floor((t - delay) * 80)))
       const rows: [string, string][] = [
         ['NOMBRE', c.name.toUpperCase()],
         ['PUESTO', `${c.role} · ${c.roleTitle.toUpperCase()}`],
@@ -84,7 +92,9 @@ export function dossierApp(start: number): App {
       const sy = Math.max(py + ph + lh * 1.6, by + (row + 1.6) * lh)
       g.text('CUALIFICACIONES', x + 24, sy, 'inv')
       g.text(c.skills.join(' · ').toUpperCase(), x + 24, sy + lh * 1.1, 'fg')
-      const assigned = c.assignments.map((a) => missions.find((m) => m.name === a || m.id === a)?.id ?? a)
+      const assigned = c.assignments.map(
+        (a) => missions.find((m) => m.name === a || m.id === a)?.id ?? a,
+      )
       g.text('ASIGNACIONES', x + 24, sy + lh * 2.4, 'inv')
       g.text(assigned.join(' · ').toUpperCase(), x + 24, sy + lh * 3.5, 'fg')
       // sello

@@ -60,7 +60,8 @@ const pitchOff = 0.035 // ligera inclinación de la rampa
 
 while (!landed) {
   const m = t < BURN ? MASS_WET - ((MASS_WET - MASS_DRY) * t) / BURN : MASS_DRY
-  const thrust = t < BURN ? THRUST * (t < 0.15 ? t / 0.15 : t > BURN - 0.2 ? (BURN - t) / 0.2 : 1) : 0
+  const thrust =
+    t < BURN ? THRUST * (t < 0.15 ? t / 0.15 : t > BURN - 0.2 ? (BURN - t) / 0.2 : 1) : 0
   const rho = RHO0 * Math.exp(-(h + ALT_SITE) / 8500)
   if (!chute && t > 1 && v < 0 && apogeeT < 0) apogeeT = t
   if (!chute && apogeeT > 0 && t > apogeeT + 1.2) chute = true
@@ -97,7 +98,13 @@ while (!landed) {
     // un par de segundos en el suelo y fin
     for (let i = 0; i < 40; i++) {
       const last = samples[samples.length - 1]!
-      samples.push({ ...last, t: +(t + i * DT).toFixed(2), vel: 0, alt: +noise(0.2).toFixed(2), az: +(G + noise(0.1)).toFixed(3) })
+      samples.push({
+        ...last,
+        t: +(t + i * DT).toFixed(2),
+        vel: 0,
+        alt: +noise(0.2).toFixed(2),
+        az: +(G + noise(0.1)).toFixed(3),
+      })
     }
     landed = true
   }

@@ -15,7 +15,11 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules')) {
-            if (id.includes('three') || id.includes('@react-three') || id.includes('postprocessing'))
+            if (
+              id.includes('three') ||
+              id.includes('@react-three') ||
+              id.includes('postprocessing')
+            )
               return 'three'
           }
           return undefined

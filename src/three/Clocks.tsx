@@ -7,7 +7,13 @@ import { WALL_Z } from './layout'
 import { COLORS, FONT_PLACARD, mat } from './materials'
 
 function timeIn(tz: string, d: Date) {
-  const parts = new Intl.DateTimeFormat('es-ES', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d)
+  const parts = new Intl.DateTimeFormat('es-ES', {
+    timeZone: tz,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(d)
   const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0)
   return { h: get('hour'), m: get('minute'), s: get('second') }
 }
@@ -42,7 +48,13 @@ function Clock({ label, tz }: { label: string; tz: string }) {
         <circleGeometry args={[0.265, 28]} />
       </mesh>
       {ticks.map((a, i) => (
-        <mesh key={i} geometry={tick} position={[Math.sin(a) * 0.225, Math.cos(a) * 0.225, 0.034]} rotation={[0, 0, -a]} material={mat(COLORS.black)} />
+        <mesh
+          key={i}
+          geometry={tick}
+          position={[Math.sin(a) * 0.225, Math.cos(a) * 0.225, 0.034]}
+          rotation={[0, 0, -a]}
+          material={mat(COLORS.black)}
+        />
       ))}
       <group position={[0, 0, 0.036]}>
         <mesh ref={hour} material={mat(COLORS.black)}>
@@ -60,10 +72,24 @@ function Clock({ label, tz }: { label: string; tz: string }) {
         <mesh material={mat('#031a0e', 0.6)}>
           <boxGeometry args={[0.66, 0.22, 0.02]} />
         </mesh>
-        <Text font={FONT_PLACARD} fontSize={0.075} color="#5dfc94" position={[0, 0.045, 0.012]} anchorX="center" anchorY="middle">
+        <Text
+          font={FONT_PLACARD}
+          fontSize={0.075}
+          color="#5dfc94"
+          position={[0, 0.045, 0.012]}
+          anchorX="center"
+          anchorY="middle"
+        >
           {label}
         </Text>
-        <Text font={FONT_PLACARD} fontSize={0.085} color="#d4ffe2" position={[0, -0.05, 0.012]} anchorX="center" anchorY="middle">
+        <Text
+          font={FONT_PLACARD}
+          fontSize={0.085}
+          color="#d4ffe2"
+          position={[0, -0.05, 0.012]}
+          anchorX="center"
+          anchorY="middle"
+        >
           {digital}
         </Text>
       </group>

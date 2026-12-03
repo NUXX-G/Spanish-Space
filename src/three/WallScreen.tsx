@@ -89,7 +89,7 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: numbe
   {
     const sx = X(site.lon)
     const sy = Y(site.lat)
-    const pulse = 12 + (t * 20) % 30
+    const pulse = 12 + ((t * 20) % 30)
     ctx.strokeStyle = AMBER
     ctx.lineWidth = 3
     ctx.beginPath()
@@ -103,7 +103,11 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: numbe
     ctx.font = '34px VT323, monospace'
     ctx.fillText(site.name, sx + 34, sy - 64)
     ctx.fillText('PRÓXIMO LANZAMIENTO: PRONTO', sx + 34, sy - 26)
-    ctx.fillText(`${site.lat.toFixed(3)}N ${Math.abs(site.lon).toFixed(3)}${site.lon < 0 ? 'W' : 'E'}`, sx + 34, sy + 14)
+    ctx.fillText(
+      `${site.lat.toFixed(3)}N ${Math.abs(site.lon).toFixed(3)}${site.lon < 0 ? 'W' : 'E'}`,
+      sx + 34,
+      sy + 14,
+    )
   }
   // recuadro con la trayectoria
   if (tr) {
@@ -118,7 +122,13 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: numbe
   }
 }
 
-function drawTrajectory(ctx: CanvasRenderingContext2D, tr: FlightTrack, r: { x: number; y: number; w: number; h: number }, time: number, fs: number) {
+function drawTrajectory(
+  ctx: CanvasRenderingContext2D,
+  tr: FlightTrack,
+  r: { x: number; y: number; w: number; h: number },
+  time: number,
+  fs: number,
+) {
   ctx.strokeStyle = DIM
   ctx.lineWidth = 2
   ctx.strokeRect(r.x, r.y, r.w, r.h)
@@ -198,12 +208,21 @@ function LaunchCam() {
       {/* torre de lanzamiento */}
       <group position={[-0.55, 0, 0]}>
         {[0, 1, 2, 3].map((i) => (
-          <mesh key={i} position={[(i % 2) * 0.3 - 0.15, 1.6, Math.floor(i / 2) * 0.3 - 0.15]} material={mat('#b5401f', 0.7)}>
+          <mesh
+            key={i}
+            position={[(i % 2) * 0.3 - 0.15, 1.6, Math.floor(i / 2) * 0.3 - 0.15]}
+            material={mat('#b5401f', 0.7)}
+          >
             <boxGeometry args={[0.03, 3.2, 0.03]} />
           </mesh>
         ))}
         {Array.from({ length: 10 }, (_, i) => (
-          <mesh key={i} position={[0, 0.2 + i * 0.32, 0]} rotation={[0, 0, i % 2 ? 0.7 : -0.7]} material={mat('#b5401f', 0.7)}>
+          <mesh
+            key={i}
+            position={[0, 0.2 + i * 0.32, 0]}
+            rotation={[0, 0, i % 2 ? 0.7 : -0.7]}
+            material={mat('#b5401f', 0.7)}
+          >
             <boxGeometry args={[0.42, 0.02, 0.02]} />
           </mesh>
         ))}
@@ -261,7 +280,14 @@ export function WallScreen() {
     else {
       ctx.fillStyle = '#071214'
       ctx.fillRect(0, 0, W, H)
-      if (track) drawTrajectory(ctx, track, { x: 60, y: 90, w: W - 120, h: H - 130 }, useMission.getState().flightTime, 40)
+      if (track)
+        drawTrajectory(
+          ctx,
+          track,
+          { x: 60, y: 90, w: W - 120, h: H - 130 },
+          useMission.getState().flightTime,
+          40,
+        )
       else {
         ctx.fillStyle = INK
         ctx.font = '60px VT323, monospace'
@@ -273,7 +299,10 @@ export function WallScreen() {
     ctx.fillRect(0, 0, W, 64)
     ctx.fillStyle = '#071214'
     ctx.font = '48px VT323, monospace'
-    const title = wallMode === 'map' ? 'SEGUIMIENTO MUNDIAL' : `TRAYECTORIA · ${flight?.name.toUpperCase() ?? '---'} (SIMULACIÓN)`
+    const title =
+      wallMode === 'map'
+        ? 'SEGUIMIENTO MUNDIAL'
+        : `TRAYECTORIA · ${flight?.name.toUpperCase() ?? '---'} (SIMULACIÓN)`
     ctx.fillText(`${PROJECT_NAME}  ${title}`, 24, 46)
     const met = `MET ${formatMET(performance.now() - useMission.getState().metEpoch)}`
     ctx.fillText(met, W - 24 - ctx.measureText(met).width, 46)
@@ -292,7 +321,14 @@ export function WallScreen() {
         <mesh position={[0, SH / 2 + 0.32, -0.02]} material={mat(COLORS.gunmetal, 0.6)}>
           <boxGeometry args={[3.4, 0.3, 0.04]} />
         </mesh>
-        <Text font={FONT_PLACARD} fontSize={0.13} color="#d8ccb0" position={[0, SH / 2 + 0.32, 0.005]} anchorX="center" anchorY="middle">
+        <Text
+          font={FONT_PLACARD}
+          fontSize={0.13}
+          color="#d8ccb0"
+          position={[0, SH / 2 + 0.32, 0.005]}
+          anchorX="center"
+          anchorY="middle"
+        >
           {`${PROJECT_NAME} · CONTROL DE MISIÓN`}
         </Text>
       </Slot>

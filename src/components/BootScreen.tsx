@@ -10,7 +10,9 @@ export function BootScreen({ fading = false }: { fading?: boolean }) {
     >
       <div className="text-center font-term text-phosphor">
         <p className="text-4xl text-phosphor">{PROJECT_NAME}</p>
-        <p className="mt-4 text-2xl">CALENTANDO TUBOS DE VACÍO<span className="animate-pulse">_</span></p>
+        <p className="mt-4 text-2xl">
+          CALENTANDO TUBOS DE VACÍO<span className="animate-pulse">_</span>
+        </p>
       </div>
     </div>
   )

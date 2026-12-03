@@ -32,7 +32,9 @@ export function Operator({ x, station, seed }: { x: number; station: string; see
     }
     if (head.current) {
       const launch = st.launch !== 'idle'
-      head.current.rotation.y = launch ? Math.sin(t * 0.8) * 0.4 : Math.sin(t * 0.23 + seed * 2) * 0.35 + Math.sin(t * 0.07) * 0.15
+      head.current.rotation.y = launch
+        ? Math.sin(t * 0.8) * 0.4
+        : Math.sin(t * 0.23 + seed * 2) * 0.35 + Math.sin(t * 0.07) * 0.15
       head.current.rotation.x = -0.15 + Math.sin(t * 0.31 + seed) * 0.05 - typ * 0.12
     }
     if (armL.current && armR.current) {
@@ -51,14 +53,28 @@ export function Operator({ x, station, seed }: { x: number; station: string; see
         <mesh position={[0, 0.46, 0]} castShadow material={mat(COLORS.gunmetal, 0.7)}>
           <boxGeometry args={[0.46, 0.07, 0.44]} />
         </mesh>
-        <mesh position={[0, 0.78, 0.22]} rotation={[0.1, 0, 0]} castShadow material={mat(COLORS.gunmetal, 0.7)}>
+        <mesh
+          position={[0, 0.78, 0.22]}
+          rotation={[0.1, 0, 0]}
+          castShadow
+          material={mat(COLORS.gunmetal, 0.7)}
+        >
           <boxGeometry args={[0.44, 0.5, 0.06]} />
         </mesh>
         <mesh position={[0, 0.22, 0]} material={mat(COLORS.steel, 0.3, 0.8)}>
           <cylinderGeometry args={[0.025, 0.025, 0.42, 8]} />
         </mesh>
         {[0, 1, 2, 3, 4].map((i) => (
-          <mesh key={i} position={[Math.cos((i / 5) * Math.PI * 2) * 0.16, 0.03, Math.sin((i / 5) * Math.PI * 2) * 0.16]} rotation={[0, -(i / 5) * Math.PI * 2, 0]} material={mat(COLORS.steel, 0.3, 0.8)}>
+          <mesh
+            key={i}
+            position={[
+              Math.cos((i / 5) * Math.PI * 2) * 0.16,
+              0.03,
+              Math.sin((i / 5) * Math.PI * 2) * 0.16,
+            ]}
+            rotation={[0, -(i / 5) * Math.PI * 2, 0]}
+            material={mat(COLORS.steel, 0.3, 0.8)}
+          >
             <boxGeometry args={[0.32, 0.03, 0.04]} />
           </mesh>
         ))}
@@ -66,7 +82,12 @@ export function Operator({ x, station, seed }: { x: number; station: string; see
       {/* piernas */}
       {[-1, 1].map((s) => (
         <group key={s}>
-          <mesh position={[s * 0.1, 0.52, -0.16]} rotation={[Math.PI / 2, 0, 0]} castShadow material={mat(COLORS.trousers)}>
+          <mesh
+            position={[s * 0.1, 0.52, -0.16]}
+            rotation={[Math.PI / 2, 0, 0]}
+            castShadow
+            material={mat(COLORS.trousers)}
+          >
             <capsuleGeometry args={[0.065, 0.3, 4, 8]} />
           </mesh>
           <mesh position={[s * 0.1, 0.26, -0.36]} castShadow material={mat(COLORS.trousers)}>
@@ -106,7 +127,11 @@ export function Operator({ x, station, seed }: { x: number; station: string; see
           <mesh castShadow material={skin}>
             <icosahedronGeometry args={[0.105, 1]} />
           </mesh>
-          <mesh position={[0, 0.025, 0.012]} scale={[1.02, 0.85, 1.03]} material={mat(COLORS.hair, 0.95)}>
+          <mesh
+            position={[0, 0.025, 0.012]}
+            scale={[1.02, 0.85, 1.03]}
+            material={mat(COLORS.hair, 0.95)}
+          >
             <icosahedronGeometry args={[0.105, 1]} />
           </mesh>
           {/* cascos */}
@@ -114,7 +139,13 @@ export function Operator({ x, station, seed }: { x: number; station: string; see
             <torusGeometry args={[0.122, 0.012, 6, 16, Math.PI]} />
           </mesh>
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.118, -0.01, 0]} rotation={[0, 0, Math.PI / 2]} castShadow material={dark}>
+            <mesh
+              key={s}
+              position={[s * 0.118, -0.01, 0]}
+              rotation={[0, 0, Math.PI / 2]}
+              castShadow
+              material={dark}
+            >
               <cylinderGeometry args={[0.045, 0.045, 0.035, 12]} />
             </mesh>
           ))}

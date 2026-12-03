@@ -14,13 +14,19 @@ function slots() {
   return slotMap
 }
 
-class GltfBoundary extends Component<{ fallback: ReactNode; file: string; children: ReactNode }, { failed: boolean }> {
+class GltfBoundary extends Component<
+  { fallback: ReactNode; file: string; children: ReactNode },
+  { failed: boolean }
+> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
   }
   componentDidCatch(e: unknown) {
-    console.error(`[CK-OS] No se pudo cargar models/${this.props.file}. Se usa la pieza procedural.`, e)
+    console.error(
+      `[CK-OS] No se pudo cargar models/${this.props.file}. Se usa la pieza procedural.`,
+      e,
+    )
   }
   render() {
     return this.state.failed ? this.props.fallback : this.props.children
@@ -37,7 +43,14 @@ function GltfModel({ entry }: { entry: ModelEntry }) {
     })
     return c
   }, [scene])
-  return <primitive object={clone} scale={entry.scale} rotation={entry.rotation} position={entry.position} />
+  return (
+    <primitive
+      object={clone}
+      scale={entry.scale}
+      rotation={entry.rotation}
+      position={entry.position}
+    />
+  )
 }
 
 /**

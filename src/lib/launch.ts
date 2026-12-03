@@ -3,7 +3,19 @@ import { sfx } from './audio'
 
 let timers: number[] = []
 
-const WORDS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez']
+const WORDS = [
+  'cero',
+  'uno',
+  'dos',
+  'tres',
+  'cuatro',
+  'cinco',
+  'seis',
+  'siete',
+  'ocho',
+  'nueve',
+  'diez',
+]
 
 /** Lanza la secuencia completa. Devuelve false si ya había una en curso. */
 export function startLaunch(): boolean {

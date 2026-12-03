@@ -13,8 +13,10 @@ const hangar: Command = {
     if (!args.length) {
       print(`${pad('ID', 22)} ${pad('NOMBRE', 28)} PIEZA`, 'inv')
       print(`${pad('cohete-procedural', 22)} ${pad('COHETE PROCEDURAL', 28)} -`)
-      for (const m of models) print(`${pad(m.id, 22)} ${pad(m.name.toUpperCase(), 28)} ${m.slot ?? '-'}`)
-      if (!models.length) print('SIN MODELOS EN public/models/manifest.json: SE USA EL PROCEDURAL.', 'dim')
+      for (const m of models)
+        print(`${pad(m.id, 22)} ${pad(m.name.toUpperCase(), 28)} ${m.slot ?? '-'}`)
+      if (!models.length)
+        print('SIN MODELOS EN public/models/manifest.json: SE USA EL PROCEDURAL.', 'dim')
       print('')
       print('HANGAR <ID> ABRE EL VISOR. EJ: HANGAR COHETE-PROCEDURAL', 'dim')
       return

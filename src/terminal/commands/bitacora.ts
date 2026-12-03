@@ -11,14 +11,19 @@ const bitacora: Command = {
   run({ print, teletype, term }, args) {
     if (!args.length) {
       print(`${pad('FECHA', 11)} ${pad('ENTRADA', 34)} MISIÓN`, 'inv')
-      logs.forEach((l) => print(`${pad(l.fecha, 11)} ${pad(l.titulo.toUpperCase(), 34)} ${l.mision ?? '-'}`))
+      logs.forEach((l) =>
+        print(`${pad(l.fecha, 11)} ${pad(l.titulo.toUpperCase(), 34)} ${l.mision ?? '-'}`),
+      )
       print('')
       print('BITACORA <ENTRADA> (TAB AUTOCOMPLETA) · BITACORA 1 = LA MÁS RECIENTE', 'dim')
       return
     }
     const q = normalize(args.join(' '))
     const n = Number(q)
-    const entry = Number.isInteger(n) && n > 0 ? logs[n - 1] : logs.find((l) => normalize(l.slug) === q || normalize(l.slug).includes(q))
+    const entry =
+      Number.isInteger(n) && n > 0
+        ? logs[n - 1]
+        : logs.find((l) => normalize(l.slug) === q || normalize(l.slug).includes(q))
     if (!entry) {
       print(`NO ENCUENTRO "${args.join(' ')}" EN LA BITÁCORA`, 'hi')
       return

@@ -16,8 +16,13 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
         <div className="max-w-xl font-term text-2xl leading-tight text-phosphor">
           <p>FALLO DE SISTEMA EN LA SALA DE CONTROL.</p>
           <p className="mt-3 text-phosphor-dim">{this.state.error.message}</p>
-          <p className="mt-3 text-phosphor-dim">REVISA LA CONSOLA DEL NAVEGADOR Y RECARGA LA PÁGINA.</p>
-          <button className="mt-6 border border-phosphor px-4 py-1 text-phosphor" onClick={() => location.reload()}>
+          <p className="mt-3 text-phosphor-dim">
+            REVISA LA CONSOLA DEL NAVEGADOR Y RECARGA LA PÁGINA.
+          </p>
+          <button
+            className="mt-6 border border-phosphor px-4 py-1 text-phosphor"
+            onClick={() => location.reload()}
+          >
             RECARGAR
           </button>
         </div>

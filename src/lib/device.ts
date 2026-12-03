@@ -18,9 +18,19 @@ const subscribe = (cb: () => void) => {
 }
 /** true en móviles y tablets táctiles. */
 export function useIsMobile(): boolean {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  )
 }
 
 export function toKeyInput(e: KeyboardEvent) {
-  return { key: e.key, code: e.code, ctrl: e.ctrlKey || e.metaKey, shift: e.shiftKey, alt: e.altKey }
+  return {
+    key: e.key,
+    code: e.code,
+    ctrl: e.ctrlKey || e.metaKey,
+    shift: e.shiftKey,
+    alt: e.altKey,
+  }
 }

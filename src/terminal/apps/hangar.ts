@@ -101,7 +101,12 @@ export function hangarApp(entry: ModelEntry | null): App {
 
       if (!model) {
         const bar = Math.floor(progress / 5)
-        g.text(`CARGANDO CINTA [${'#'.repeat(bar)}${'.'.repeat(20 - bar)}] ${progress}%`, x, y + h / 2, 'fg')
+        g.text(
+          `CARGANDO CINTA [${'#'.repeat(bar)}${'.'.repeat(20 - bar)}] ${progress}%`,
+          x,
+          y + h / 2,
+          'fg',
+        )
         return
       }
       drawWire(ctx, model, view, {
@@ -125,7 +130,11 @@ export function hangarApp(entry: ModelEntry | null): App {
       ctx.fillText('PIEZAS', px + 12, view.y + 10)
       model.parts.slice(0, Math.floor(view.h / (small * 1.05)) - 4).forEach((p, i) => {
         ctx.fillStyle = bp ? BP.text : g.pal.dim
-        ctx.fillText(`${String(i + 1).padStart(2, '0')} ${p.name.toUpperCase()}`.slice(0, 20), px + 12, view.y + 14 + small * 1.05 * (i + 1.2))
+        ctx.fillText(
+          `${String(i + 1).padStart(2, '0')} ${p.name.toUpperCase()}`.slice(0, 20),
+          px + 12,
+          view.y + 14 + small * 1.05 * (i + 1.2),
+        )
       })
       ctx.fillStyle = col
       const flags = `${bp ? '[B] PLANO' : '[B] WIRE '}  ${hangarState.exploded ? '[E] DESPIECE' : '[E] MONTADO'}`
@@ -150,7 +159,13 @@ export function hangarApp(entry: ModelEntry | null): App {
         ctx.fillText(hint, x, y + h - lh)
       } else g.text(hint, x, y + h - lh, 'dim', g.fontSize * 0.8)
       if (!named() && hangarState.exploded)
-        g.text('ESTE MODELO NO TIENE PIEZAS CON NOMBRE', x, y + h - lh * 2.2, 'dim', g.fontSize * 0.8)
+        g.text(
+          'ESTE MODELO NO TIENE PIEZAS CON NOMBRE',
+          x,
+          y + h - lh * 2.2,
+          'dim',
+          g.fontSize * 0.8,
+        )
     },
   }
 }

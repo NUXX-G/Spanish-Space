@@ -8,7 +8,10 @@ export type Profile = [r: number, y: number][]
 const ogive = (r: number, y0: number, len: number, n = 7): Profile =>
   Array.from({ length: n + 1 }, (_, i) => {
     const t = i / n
-    return [r * Math.sqrt(Math.max(0, 1 - t * t)) * (1 - 0.15 * t), y0 + len * t] as [number, number]
+    return [r * Math.sqrt(Math.max(0, 1 - t * t)) * (1 - 0.15 * t), y0 + len * t] as [
+      number,
+      number,
+    ]
   })
 
 export const ROCKET = {

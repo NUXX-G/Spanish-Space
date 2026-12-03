@@ -6,7 +6,11 @@ import type { App, Gfx } from '../types'
  */
 export function houstonApp(): App {
   let t = 0
-  const sparks = Array.from({ length: 40 }, () => ({ a: Math.random() * 1.2 - 0.6, s: 0.5 + Math.random(), o: Math.random() }))
+  const sparks = Array.from({ length: 40 }, () => ({
+    a: Math.random() * 1.2 - 0.6,
+    s: 0.5 + Math.random(),
+    o: Math.random(),
+  }))
   return {
     name: 'HOUSTON',
     animated: true,
@@ -14,7 +18,8 @@ export function houstonApp(): App {
       t += dt
     },
     key: () => false,
-    describe: () => 'Houston, tenemos un problema: la tobera del motor de caramelo sale disparada del banco de pruebas.',
+    describe: () =>
+      'Houston, tenemos un problema: la tobera del motor de caramelo sale disparada del banco de pruebas.',
     render(g: Gfx) {
       const { ctx, x, y, w, h, pal } = g
       const cy = y + h * 0.48
@@ -95,7 +100,12 @@ export function houstonApp(): App {
         }
       }
       if (t > pop + 2)
-        g.text('LA TOBERA SE SALIÓ DE LA ESTRUCTURA. PRÓXIMA VEZ: RETENCIÓN MECÁNICA.', x, y + h - g.lh * 2, 'fg')
+        g.text(
+          'LA TOBERA SE SALIÓ DE LA ESTRUCTURA. PRÓXIMA VEZ: RETENCIÓN MECÁNICA.',
+          x,
+          y + h - g.lh * 2,
+          'fg',
+        )
       g.text('ESC CERRAR', x, y + h - g.lh, 'dim', g.fontSize * 0.8)
     },
   }
