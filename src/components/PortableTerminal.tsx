@@ -6,7 +6,8 @@ import type { Station } from '../lib/schemas'
 import { useMission } from '../store/useMission'
 import { fontsReady } from '../terminal/host'
 import { OPTIONS, Terminal } from '../terminal/Terminal'
-import { announce, Announcer } from './Announcer'
+import { announce } from '../lib/announce'
+import { Announcer } from './Announcer'
 
 const PORTABLE: Station = {
   id: 'portatil',
@@ -32,7 +33,6 @@ export default function PortableTerminal({ reason }: { reason: 'narrow' | 'noweb
         onAnnounce: announce,
         onExit: () => term.print('ESTA ES LA TERMINAL PORTÁTIL: NO HAY SALA A LA QUE VOLVER.', 'dim'),
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   )
 

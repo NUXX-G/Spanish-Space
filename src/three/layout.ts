@@ -39,7 +39,7 @@ export function computerTransform(st: Station): { position: THREE.Vector3; rotY:
 /** Centro de la pantalla en coordenadas de mundo y su normal. */
 export function screenPose(st: Station) {
   const { position, rotY } = computerTransform(st)
-  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.06, rotY, 0))
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.06, rotY, 0, 'YXZ'))
   const center = new THREE.Vector3(0, SCREEN.y, SCREEN.z + 0.03).applyQuaternion(q).add(position)
   const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(q)
   return { center, normal, rotY }

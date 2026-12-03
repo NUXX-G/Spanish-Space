@@ -425,11 +425,11 @@ export class Terminal {
   // ───────────────────────── render ─────────────────────────
   render(ctx: CanvasRenderingContext2D) {
     const { W, H, pal } = this
-    if (this.dirty) this.ghostFrames = 5
-    else this.ghostFrames--
+    if (this.dirty) this.ghostFrames = 6
+    else this.ghostFrames = Math.max(-1, this.ghostFrames - 1)
     this.dirty = false
     // persistencia del fósforo: no se borra del todo, se funde con el fondo
-    ctx.fillStyle = pal.ghost
+    ctx.fillStyle = this.ghostFrames === 0 ? pal.bg : pal.ghost
     ctx.fillRect(0, 0, W, H)
     ctx.textBaseline = 'top'
 

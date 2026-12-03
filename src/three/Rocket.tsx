@@ -5,7 +5,7 @@ import { ROCKET } from '../lib/rocketSpec'
 import { COLORS, mat } from './materials'
 
 /** Geometrías del cohete procedural (mismas medidas que el wireframe del Hangar). */
-export function useRocketGeometry() {
+function useRocketGeometry() {
   return useMemo(() => {
     const lathe = (p: readonly (readonly [number, number])[], seg = 20) =>
       new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), seg)

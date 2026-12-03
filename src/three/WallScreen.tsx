@@ -83,9 +83,9 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: numbe
     ctx.stroke()
     ctx.fillStyle = AMBER
     ctx.font = '34px VT323, monospace'
-    ctx.fillText(site.name, sx + 34, sy - 52)
-    ctx.fillText('PRÓXIMO LANZAMIENTO: PRONTO', sx + 34, sy - 20)
-    ctx.fillText(`${site.lat.toFixed(3)}N ${Math.abs(site.lon).toFixed(3)}${site.lon < 0 ? 'W' : 'E'}`, sx + 34, sy + 12)
+    ctx.fillText(site.name, sx + 34, sy - 64)
+    ctx.fillText('PRÓXIMO LANZAMIENTO: PRONTO', sx + 34, sy - 26)
+    ctx.fillText(`${site.lat.toFixed(3)}N ${Math.abs(site.lon).toFixed(3)}${site.lon < 0 ? 'W' : 'E'}`, sx + 34, sy + 14)
   }
   // recuadro con la trayectoria
   if (tr) {
@@ -279,7 +279,7 @@ export function WallScreen() {
         </Text>
       </Slot>
       {wallMode === 'camera' ? (
-        <mesh>
+        <mesh key="camera">
           <planeGeometry args={[SW, SH]} />
           <meshBasicMaterial toneMapped={false} color={[1.15, 1.15, 1.1]}>
             <RenderTexture attach="map" frames={Infinity} width={1024} height={430}>
@@ -288,7 +288,7 @@ export function WallScreen() {
           </meshBasicMaterial>
         </mesh>
       ) : (
-        <mesh>
+        <mesh key="canvas">
           <planeGeometry args={[SW, SH]} />
           <meshBasicMaterial map={tex} toneMapped={false} color={[1.25, 1.25, 1.25]} />
         </mesh>

@@ -6,7 +6,8 @@ import { stations } from '../lib/content'
 import { toKeyInput } from '../lib/device'
 import { useMission } from '../store/useMission'
 import { getTerminal, setTerminalHooks } from '../terminal/host'
-import { announce, Announcer } from './Announcer'
+import { announce } from '../lib/announce'
+import { Announcer } from './Announcer'
 import { BootScreen } from './BootScreen'
 
 const Scene = lazy(() => import('../three/Scene'))

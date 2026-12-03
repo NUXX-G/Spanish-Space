@@ -16,12 +16,12 @@ function framing(id: string, cam: THREE.PerspectiveCamera): Pose | null {
   if (!st) return null
   const { center, normal } = screenPose(st)
   const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
-  const hFit = SCREEN.h / 0.7 / (2 * tan)
-  const wFit = SCREEN.w / 0.86 / (2 * tan * cam.aspect)
+  const hFit = SCREEN.h / 0.6 / (2 * tan)
+  const wFit = SCREEN.w / 0.8 / (2 * tan * cam.aspect)
   const dist = Math.max(hFit, wFit)
   const up = new THREE.Vector3(0, 1, 0)
-  const pos = center.clone().addScaledVector(normal, dist).addScaledVector(up, dist * 0.13)
-  const target = center.clone().addScaledVector(up, -SCREEN.h * 0.12)
+  const pos = center.clone().addScaledVector(normal, dist).addScaledVector(up, dist * 0.26)
+  const target = center.clone().addScaledVector(up, -SCREEN.h * 0.3)
   return { pos, target }
 }
 

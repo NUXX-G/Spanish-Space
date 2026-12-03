@@ -1,5 +1,5 @@
 /** Nombre del proyecto. Cámbialo aquí y se actualiza en toda la web. */
-export const PROJECT_NAME = 'COHETE 4K'
+export const PROJECT_NAME = 'SPACE Ñ'
 /** Lema corto que aparece bajo el nombre. */
 export const PROJECT_TAGLINE = 'Cohetería amateur desde Fuerteventura'
 /** Lugar de lanzamiento, para la pantalla de pared. */

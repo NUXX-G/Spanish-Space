@@ -195,11 +195,11 @@ export function Computer({ station }: { station: Station }) {
         </group>
       </group>
       {hovered && !active && (
-        <group position={[0, 0.72, 0.05]}>
+        <group position={[0, 0.74, 0.12]} rotation={[-0.15, 0, 0]}>
           <mesh material={mat('#1b1e18', 0.5)}>
-            <boxGeometry args={[0.56, 0.08, 0.01]} />
+            <boxGeometry args={[0.66, 0.11, 0.012]} />
           </mesh>
-          <Text font={FONT_PLACARD} fontSize={0.03} color="#ffd88a" position={[0, 0, 0.007]} anchorX="center" anchorY="middle">
+          <Text font={FONT_PLACARD} fontSize={0.04} color="#ffd88a" position={[0, 0, 0.007]} anchorX="center" anchorY="middle">
             {station.placard}
           </Text>
         </group>
