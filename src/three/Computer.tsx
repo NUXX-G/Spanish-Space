@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { Text } from '@react-three/drei'
+import { Billboard, Text } from '@react-three/drei'
 import * as THREE from 'three'
 import { useNavigate } from 'react-router'
 import type { Station } from '../lib/schemas'
 import { useMission } from '../store/useMission'
+import { sfx } from '../lib/audio'
 import { fontsReady, getTerminal } from '../terminal/host'
 import { createCRTMaterial, curvedScreenGeometry, distortUv } from './crt'
 import { Keyboard } from './Keyboard'
@@ -12,7 +13,8 @@ import { computerTransform, SCREEN } from './layout'
 import { COLORS, FONT_PLACARD, mat } from './materials'
 import { Slot } from './Slot'
 
-const HI = { w: 1280, h: 960, font: 34 }
+// el ordenador activo llena casi la pantalla: canvas grande para que el texto salga nítido
+const HI = { w: 1920, h: 1440, font: 51 }
 const LO = { w: 640, h: 480, font: 17 }
 
 function makeCanvas(w: number, h: number) {
@@ -22,7 +24,7 @@ function makeCanvas(w: number, h: number) {
   const ctx = c.getContext('2d')!
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
-  tex.anisotropy = 8
+  tex.anisotropy = 16
   return { c, ctx, tex }
 }
 
@@ -167,7 +169,10 @@ export function Computer({ station }: { station: Station }) {
       <group
         onPointerOver={(e) => {
           e.stopPropagation()
-          if (!active) setHovered(station.id)
+          if (!active && useMission.getState().hovered !== station.id) {
+            setHovered(station.id)
+            sfx.hover()
+          }
           document.body.style.cursor = active ? 'text' : 'pointer'
         }}
         onPointerOut={() => {
@@ -176,7 +181,10 @@ export function Computer({ station }: { station: Station }) {
         }}
         onClick={(e) => {
           e.stopPropagation()
-          if (!active) navigate(`/t/${station.id}`)
+          if (!active) {
+            sfx.powerOn()
+            navigate(`/t/${station.id}`)
+          }
         }}
       >
         <group rotation={[-0.06, 0, 0]}>
@@ -216,23 +224,39 @@ export function Computer({ station }: { station: Station }) {
           </Slot>
         </group>
       </group>
-      {hovered && !active && (
-        <group position={[0, 0.74, 0.12]} rotation={[-0.15, 0, 0]}>
-          <mesh material={mat('#1b1e18', 0.5)}>
-            <boxGeometry args={[0.66, 0.11, 0.012]} />
-          </mesh>
-          <Text
-            font={FONT_PLACARD}
-            fontSize={0.04}
-            color="#ffd88a"
-            position={[0, 0, 0.007]}
-            anchorX="center"
-            anchorY="middle"
-          >
-            {station.placard}
-          </Text>
-        </group>
-      )}
+      {hovered && !active && <HoverLabel text={station.placard} />}
     </group>
+  )
+}
+
+const LABEL_SIZE = 0.085
+
+/** Rótulo grande del ordenador al pasar el ratón: siempre de cara a la cámara y legible. */
+function HoverLabel({ text }: { text: string }) {
+  const w = text.length * LABEL_SIZE * 0.52 + 0.1
+  return (
+    <Billboard position={[0, 0.88, 0.1]}>
+      <mesh renderOrder={10}>
+        <planeGeometry args={[w, LABEL_SIZE * 1.7]} />
+        <meshBasicMaterial color="#031a0e" transparent opacity={0.92} depthTest={false} />
+      </mesh>
+      <mesh renderOrder={10} position={[0, 0, -0.001]}>
+        <planeGeometry args={[w + 0.02, LABEL_SIZE * 1.7 + 0.02]} />
+        <meshBasicMaterial color={[0.4, 1.6, 0.8]} toneMapped={false} depthTest={false} />
+      </mesh>
+      <Text
+        font={FONT_PLACARD}
+        fontSize={LABEL_SIZE}
+        color="#9dffc4"
+        position={[0, -LABEL_SIZE * 0.04, 0.002]}
+        anchorX="center"
+        anchorY="middle"
+        renderOrder={11}
+        material-toneMapped={false}
+        material-depthTest={false}
+      >
+        {text}
+      </Text>
+    </Billboard>
   )
 }

@@ -25,6 +25,7 @@ export function startLaunch(): boolean {
   timers.forEach((t) => window.clearTimeout(t))
   timers = []
   const at = (sec: number, fn: () => void) => timers.push(window.setTimeout(fn, sec * 1000))
+  sfx.klaxon(2)
 
   for (let i = 10; i >= 0; i--) {
     at(10 - i, () => {

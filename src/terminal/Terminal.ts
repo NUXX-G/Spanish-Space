@@ -7,6 +7,7 @@ import { createScreensaver, type Screensaver } from './screensaver'
 import type { App, CommandContext, Gfx, KeyInput, Line, Palette, Style } from './types'
 import { normalize, wrap } from './text'
 import { bootApp } from './apps/boot'
+import { sfx } from '../lib/audio'
 
 export type OptionItem = { key: string; label: string; command: string }
 
@@ -18,6 +19,7 @@ export const OPTIONS: OptionItem[] = [
   { key: 'F4', label: 'BITÁCORA', command: 'BITACORA' },
   { key: 'F5', label: 'EQUIPO', command: 'EQUIPO' },
   { key: 'F6', label: 'LAUNCH', command: 'LAUNCH' },
+  { key: 'F7', label: 'ARCHIVO', command: 'ARCHIVO' },
   { key: 'F9', label: 'AYUDA', command: 'HELP' },
   { key: 'F10', label: 'SALIR', command: 'EXIT' },
 ]
@@ -208,6 +210,7 @@ export class Terminal {
     const [rawName, ...args] = trimmed.split(/\s+/)
     const cmd = findCommand(normalize(rawName!))
     if (!cmd) {
+      sfx.error()
       this.print(`?COMANDO DESCONOCIDO: ${rawName!.toUpperCase()}`, 'hi')
       this.print('Escribe HELP para ver la lista.', 'dim')
       return
@@ -389,6 +392,8 @@ export class Terminal {
         } else {
           p.shown += can
           budget = 0
+          // teletipo lento: tictac de la impresora
+          if (p.cps < 400 && this.focused) sfx.tick()
         }
       }
       this.dirty = true

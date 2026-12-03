@@ -138,6 +138,9 @@ function RoomReflections() {
   )
 }
 
+const CA_OFFSET = new THREE.Vector2(0.0005, 0.0004)
+const NO_OFFSET = new THREE.Vector2(0, 0)
+
 function Effects() {
   const quality = useMission((s) => s.quality)
   const focused = useMission((s) => s.active !== null)
@@ -147,15 +150,16 @@ function Effects() {
         mipmapBlur
         luminanceThreshold={0.85}
         luminanceSmoothing={0.2}
-        intensity={focused ? 0.45 : 0.9}
+        intensity={focused ? 0.3 : 0.9}
         radius={0.7}
       />
+      {/* dentro de un ordenador, sin aberración ni grano: ensucian el texto */}
       <ChromaticAberration
-        offset={new THREE.Vector2(0.0005, 0.0004)}
+        offset={focused ? NO_OFFSET : CA_OFFSET}
         radialModulation={false}
         modulationOffset={0}
       />
-      <Noise premultiply blendFunction={BlendFunction.SCREEN} opacity={0.05} />
+      <Noise premultiply blendFunction={BlendFunction.SCREEN} opacity={focused ? 0 : 0.05} />
       <Vignette eskil={false} offset={0.25} darkness={0.7} />
     </EffectComposer>
   )
@@ -177,7 +181,14 @@ function SceneContent() {
 /** Canvas único de la sala de control. */
 export default function Scene({ onReady }: { onReady?: () => void }) {
   const quality = useMission((s) => s.quality)
+  const focused = useMission((s) => s.active !== null)
   const setQuality = useMission((s) => s.setQuality)
+  // dentro de un ordenador, resolución completa de la pantalla (aunque la calidad haya bajado)
+  const dpr: number | [number, number] = focused
+    ? Math.min(2, window.devicePixelRatio || 1)
+    : quality === 'high'
+      ? [1, 1.5]
+      : 1
   useEffect(
     () => () => {
       document.body.style.cursor = ''
@@ -187,7 +198,7 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
   return (
     <Canvas
       shadows
-      dpr={quality === 'high' ? [1, 1.5] : 1}
+      dpr={dpr}
       camera={{ fov: 42, near: 0.05, far: 60, position: [0, 3.45, 5.9] }}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {

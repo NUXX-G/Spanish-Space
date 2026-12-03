@@ -4,7 +4,7 @@ import { setSoundEnabled } from './lib/audio'
 import { hasWebGL, useIsMobile } from './lib/device'
 import { useMission } from './store/useMission'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { BootScreen } from './components/BootScreen'
+import { LoadingScreen } from './components/LoadingScreen'
 
 const RoomView = lazy(() => import('./components/RoomView'))
 const DesktopOnly = lazy(() => import('./components/DesktopOnly'))
@@ -19,7 +19,7 @@ export default function App() {
   const view = blocked ? <DesktopOnly reason={mobile ? 'mobile' : 'nowebgl'} /> : <RoomView />
   return (
     <ErrorBoundary>
-      <Suspense fallback={<BootScreen />}>
+      <Suspense fallback={<LoadingScreen />}>
         <Routes>
           <Route path="/" element={view} />
           <Route path="/t/:id" element={view} />

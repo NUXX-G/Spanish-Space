@@ -7,7 +7,7 @@ import { useMission } from '../store/useMission'
 import { getTerminal, setTerminalHooks } from '../terminal/host'
 import { announce } from '../lib/announce'
 import { Announcer } from './Announcer'
-import { BootScreen } from './BootScreen'
+import { LoadingScreen } from './LoadingScreen'
 
 const Scene = lazy(() => import('../three/Scene'))
 
@@ -31,6 +31,12 @@ export default function RoomView() {
     setHovered(null)
   }, [id, navigate, setActive, setHovered])
 
+  // al salir de un ordenador, el CRT se apaga
+  useEffect(() => {
+    if (!active) return
+    return () => sfx.powerOff()
+  }, [active])
+
   useEffect(() => {
     setTerminalHooks({ onExit: () => navigate('/'), onAnnounce: announce })
   }, [navigate])
@@ -47,7 +53,8 @@ export default function RoomView() {
       if (used) {
         e.preventDefault()
         useMission.getState().pressKey(st.id, e.code)
-        sfx.key()
+        if (e.key === 'Enter') sfx.enter()
+        else sfx.key()
       }
     }
     const onWheel = (e: WheelEvent) => term.scrollBy(e.deltaY > 0 ? -3 : 3)
@@ -66,7 +73,7 @@ export default function RoomView() {
       <Suspense fallback={null}>
         <Scene onReady={() => window.setTimeout(() => setReady(true), 400)} />
       </Suspense>
-      <BootScreen fading={ready} />
+      <LoadingScreen sceneReady={ready} />
       <div id="fade" />
       <Announcer />
 

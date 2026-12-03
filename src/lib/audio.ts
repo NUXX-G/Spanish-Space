@@ -49,7 +49,85 @@ function burst(
   src.start()
 }
 
+function tone(
+  freq: number,
+  dur: number,
+  gain: number,
+  type: OscillatorType = 'sine',
+  to?: number,
+  delay = 0,
+) {
+  const c = ac()
+  if (!c || !master) return
+  const t0 = c.currentTime + delay
+  const o = c.createOscillator()
+  o.type = type
+  o.frequency.setValueAtTime(freq, t0)
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur)
+  const g = c.createGain()
+  g.gain.setValueAtTime(0.0001, t0)
+  g.gain.exponentialRampToValueAtTime(gain, t0 + 0.01)
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
+  o.connect(g).connect(master)
+  o.start(t0)
+  o.stop(t0 + dur + 0.02)
+}
+
+let lastTick = 0
+
 export const sfx = {
+  /** Pasar el ratón por encima de un ordenador: clic suave de relé. */
+  hover() {
+    burst(3200, 6, 0.025, 0.18)
+  },
+  /** Encendido del CRT: golpe de alta tensión y silbido que sube. */
+  powerOn() {
+    burst(70, 1, 0.25, 0.9, 'lowpass')
+    burst(1800, 3, 0.05, 0.4)
+    tone(4000, 0.5, 0.03, 'sine', 15000, 0.05)
+  },
+  /** Apagado del CRT: chasquido y silbido que baja. */
+  powerOff() {
+    burst(1200, 2, 0.05, 0.4)
+    tone(15000, 0.35, 0.025, 'sine', 3000)
+  },
+  /** Intro: tecla más pesada. */
+  enter() {
+    burst(1600, 1, 0.06, 0.6)
+    burst(120, 0.8, 0.05, 0.5, 'lowpass')
+  },
+  /** Carácter del teletipo (limitado a ~30 por segundo). */
+  tick() {
+    const c = ac()
+    if (!c || c.currentTime - lastTick < 0.033) return
+    lastTick = c.currentTime
+    burst(4200 + Math.random() * 1500, 3, 0.012, 0.08)
+  },
+  /** Comando desconocido. */
+  error() {
+    tone(220, 0.12, 0.12, 'square')
+    tone(165, 0.2, 0.12, 'square', undefined, 0.13)
+  },
+  /** Pitido de confirmación. */
+  ok() {
+    tone(1320, 0.07, 0.07, 'square')
+  },
+  /** Botón grande de la consola: golpe mecánico. */
+  press() {
+    burst(500, 1, 0.12, 0.9, 'lowpass')
+    burst(2200, 2, 0.04, 0.5)
+  },
+  /** Alarma de lanzamiento: dos tonos alternos. */
+  klaxon(times = 3) {
+    for (let i = 0; i < times; i++) {
+      tone(660, 0.3, 0.07, 'sawtooth', undefined, i * 0.7)
+      tone(520, 0.3, 0.07, 'sawtooth', undefined, i * 0.7 + 0.33)
+    }
+  },
+  /** Pantalla de carga: pitido de cada sistema que da GO. */
+  blip() {
+    tone(1760, 0.05, 0.05, 'square')
+  },
   key() {
     burst(2400 + Math.random() * 900, 1.2, 0.045, 0.5)
     burst(180, 0.8, 0.03, 0.35, 'lowpass')

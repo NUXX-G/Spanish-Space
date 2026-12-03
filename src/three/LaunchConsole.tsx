@@ -140,7 +140,7 @@ function LaunchButton() {
             return
           }
           setPressed(1)
-          sfx.toggle()
+          sfx.press()
           startLaunch()
         }}
       >

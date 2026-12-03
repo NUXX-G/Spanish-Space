@@ -28,6 +28,7 @@ type State = {
   setActive: (id: string | null) => void
   setHovered: (id: string | null) => void
   toggleSound: () => void
+  setSound: (on: boolean) => void
   toggleLights: () => void
   setCover: (open: boolean) => void
   setWallMode: (m: WallMode) => void
@@ -57,6 +58,7 @@ export const useMission = create<State>((set) => ({
   setActive: (active) => set({ active }),
   setHovered: (hovered) => set({ hovered }),
   toggleSound: () => set((s) => ({ sound: !s.sound })),
+  setSound: (sound) => set({ sound }),
   toggleLights: () => set((s) => ({ roomLights: !s.roomLights })),
   setCover: (coverOpen) => set({ coverOpen }),
   setWallMode: (wallMode) => set({ wallMode }),
