@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react'
-import { Text } from '@react-three/drei'
 import * as THREE from 'three'
 import { IndicatorBank } from './Instruments'
 import { WALL_Z } from './layout'
-import { COLORS, FONT_PLACARD, mat } from './materials'
+import { COLORS, mat } from './materials'
+import { WallClocks } from './Clocks'
 import { Slot } from './Slot'
 
 const ROOM = { w: 16, back: 6.5, h: 4.8 }
@@ -78,26 +78,6 @@ function TrenchConsole({ x, screen }: { x: number; screen: THREE.Texture }) {
   )
 }
 
-/** Reloj de pared analógico. */
-function WallClock({ x }: { x: number }) {
-  return (
-    <group position={[x, 3.4, WALL_Z + 0.06]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} material={mat(COLORS.black, 0.4)}>
-        <cylinderGeometry args={[0.34, 0.34, 0.06, 24]} />
-      </mesh>
-      <mesh position={[0, 0, 0.032]} material={mat('#ece4cc', 0.6)}>
-        <circleGeometry args={[0.3, 24]} />
-      </mesh>
-      <mesh position={[0, 0.08, 0.04]} rotation={[0, 0, -0.6]} material={mat(COLORS.black)}>
-        <boxGeometry args={[0.02, 0.2, 0.005]} />
-      </mesh>
-      <mesh position={[0.06, -0.02, 0.042]} rotation={[0, 0, 1.9]} material={mat(COLORS.black)}>
-        <boxGeometry args={[0.016, 0.26, 0.005]} />
-      </mesh>
-    </group>
-  )
-}
-
 /** Sala: suelo, paredes de paneles, techo con fluorescentes y fila delantera. */
 export function Room() {
   const floor = useFloorTexture()
@@ -161,22 +141,7 @@ export function Room() {
         {[-4.2, -2.3, -0.4, 1.5, 3.4].map((x) => (
           <TrenchConsole key={x} x={x + 0.4} screen={screen} />
         ))}
-        {/* paneles laterales de estado en la pared del fondo */}
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 5.6, 3.0, WALL_Z + 0.06]}>
-            <mesh material={mat(COLORS.black, 0.8)}>
-              <boxGeometry args={[2.2, 1.5, 0.06]} />
-            </mesh>
-            <group position={[0, -0.1, 0.04]}>
-              <IndicatorBank cols={10} rows={6} gap={0.17} size={0.11} seed={s > 0 ? 21 : 33} />
-            </group>
-            <Text font={FONT_PLACARD} fontSize={0.09} color="#d8ccb0" position={[0, 0.62, 0.04]} anchorX="center" anchorY="middle" letterSpacing={0.1}>
-              {s < 0 ? 'ESTADO DE SISTEMAS' : 'RED DE SEGUIMIENTO'}
-            </Text>
-          </group>
-        ))}
-        <WallClock x={-5.6 + 0} />
-        <WallClock x={5.6} />
+        <WallClocks />
       </group>
     </Slot>
   )

@@ -35,7 +35,6 @@ export const fontsReady: Promise<void> =
     ? Promise.resolve()
     : Promise.all([
         document.fonts.load('34px VT323'),
-        document.fonts.load('20px Michroma'),
       ]).then(
         () => undefined,
         () => undefined,

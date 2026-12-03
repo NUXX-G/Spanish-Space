@@ -9,14 +9,15 @@ export function hasWebGL(): boolean {
   }
 }
 
-const query = '(max-width: 767px)'
+// móvil: pantalla estrecha, o pantalla táctil sin ratón
+const query = '(max-width: 767px), (pointer: coarse) and (hover: none)'
 const subscribe = (cb: () => void) => {
   const m = window.matchMedia(query)
   m.addEventListener('change', cb)
   return () => m.removeEventListener('change', cb)
 }
-/** true en pantallas de menos de 768 px. */
-export function useIsNarrow(): boolean {
+/** true en móviles y tablets táctiles. */
+export function useIsMobile(): boolean {
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
 }
 

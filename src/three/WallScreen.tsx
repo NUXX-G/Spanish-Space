@@ -18,16 +18,25 @@ const INK = '#bfe7e0'
 const DIM = '#3d6d6a'
 const AMBER = '#ffb347'
 
-function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: number) {
-  const site = LAUNCH_SITE
+let mapLayer: HTMLCanvasElement | null = null
+const MX = 40
+const MY = 90
+const MW = W - 80
+const MH = H - 130
+const mapX = (lon: number) => MX + ((lon + 180) / 360) * MW
+const mapY = (lat: number) => MY + ((80 - lat) / 140) * MH
+
+/** Capa estática del mapa (rejilla + continentes): se dibuja una sola vez. */
+function baseMap(): HTMLCanvasElement {
+  if (mapLayer) return mapLayer
+  const c = document.createElement('canvas')
+  c.width = W
+  c.height = H
+  const ctx = c.getContext('2d')!
+  const X = mapX
+  const Y = mapY
   ctx.fillStyle = '#071214'
   ctx.fillRect(0, 0, W, H)
-  const mx = 40
-  const my = 90
-  const mw = W - 80
-  const mh = H - 130
-  const X = (lon: number) => mx + ((lon + 180) / 360) * mw
-  const Y = (lat: number) => my + ((80 - lat) / 140) * mh
   ctx.strokeStyle = DIM
   ctx.lineWidth = 1.5
   ctx.setLineDash([4, 8])
@@ -42,22 +51,31 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: numbe
   }
   ctx.stroke()
   ctx.setLineDash([])
-  // continentes como retícula de puntos
   ctx.fillStyle = INK
+  ctx.beginPath()
   for (const [lat, ranges] of WORLD_ROWS) {
     for (const [a, b] of ranges) {
-      for (let c = a; c <= b; c++) {
+      for (let col = a; col <= b; col++) {
         for (let sy = 0; sy < 2; sy++)
           for (let sx = 0; sx < 2; sx++) {
-            const x = X(-180 + c * 5 + sx * 2.5 + 1.25)
+            const x = X(-180 + col * 5 + sx * 2.5 + 1.25)
             const y = Y(lat - sy * 2.5 - 1.25)
-            ctx.beginPath()
+            ctx.moveTo(x + 3.2, y)
             ctx.arc(x, y, 3.2, 0, Math.PI * 2)
-            ctx.fill()
           }
       }
     }
   }
+  ctx.fill()
+  mapLayer = c
+  return c
+}
+
+function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: number) {
+  const site = LAUNCH_SITE
+  const X = mapX
+  const Y = mapY
+  ctx.drawImage(baseMap(), 0, 0)
   // órbita decorativa sinusoidal (como en los paneles de seguimiento)
   ctx.strokeStyle = 'rgba(255,179,71,0.35)'
   ctx.lineWidth = 2
@@ -236,7 +254,7 @@ export function WallScreen() {
 
   useFrame((state, dt) => {
     acc.current += dt
-    if (acc.current < 1 / 8 || wallMode === 'camera') return
+    if (acc.current < (wallMode === 'map' ? 1 / 3 : 1 / 6) || wallMode === 'camera') return
     acc.current = 0
     const t = state.clock.elapsedTime
     if (wallMode === 'map') drawMap(ctx, track, t)
@@ -274,7 +292,7 @@ export function WallScreen() {
         <mesh position={[0, SH / 2 + 0.32, -0.02]} material={mat(COLORS.gunmetal, 0.6)}>
           <boxGeometry args={[3.4, 0.3, 0.04]} />
         </mesh>
-        <Text font={FONT_PLACARD} fontSize={0.13} color="#d8ccb0" position={[0, SH / 2 + 0.32, 0.005]} anchorX="center" anchorY="middle" letterSpacing={0.12}>
+        <Text font={FONT_PLACARD} fontSize={0.13} color="#d8ccb0" position={[0, SH / 2 + 0.32, 0.005]} anchorX="center" anchorY="middle">
           {`${PROJECT_NAME} · CONTROL DE MISIÓN`}
         </Text>
       </Slot>

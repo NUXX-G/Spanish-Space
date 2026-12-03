@@ -39,5 +39,5 @@ export function mat(color: string, roughness = 0.8, metalness = 0.05) {
 }
 
 /** Fuentes para texto 3D (troika no admite woff2). */
-export const FONT_PLACARD = `${import.meta.env.BASE_URL}fonts/michroma-latin-400-normal.woff`
+export const FONT_PLACARD = `${import.meta.env.BASE_URL}fonts/vt323-latin-400-normal.woff`
 export const FONT_MONO = `${import.meta.env.BASE_URL}fonts/vt323-latin-400-normal.woff`

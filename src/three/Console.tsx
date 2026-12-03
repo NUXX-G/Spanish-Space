@@ -70,7 +70,7 @@ export function OperatorStation({ name, seed }: { name: string; seed: number }) 
           <mesh material={mat('#1c1f19', 0.35, 0.5)}>
             <boxGeometry args={[0.7, 0.08, 0.01]} />
           </mesh>
-          <Text font={FONT_PLACARD} fontSize={0.034} color="#e6dcc0" position={[0, 0, 0.007]} anchorX="center" anchorY="middle" letterSpacing={0.06}>
+          <Text font={FONT_PLACARD} fontSize={0.034} color="#e6dcc0" position={[0, 0, 0.007]} anchorX="center" anchorY="middle">
             {op?.placard ?? name.toUpperCase()}
           </Text>
         </group>

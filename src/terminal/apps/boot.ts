@@ -15,10 +15,10 @@ function asciiBanner(text: string, cols: number): string[] {
   ctx.fillStyle = '#fff'
   ctx.textBaseline = 'middle'
   let size = c.height * 1.05
-  ctx.font = `900 ${size}px Michroma, Arial Black, sans-serif`
+  ctx.font = `${size}px VT323, monospace`
   while (ctx.measureText(text).width > c.width * 0.98 && size > 8) {
     size -= 2
-    ctx.font = `900 ${size}px Michroma, Arial Black, sans-serif`
+    ctx.font = `${size}px VT323, monospace`
   }
   const tw = ctx.measureText(text).width
   ctx.fillText(text, (c.width - tw) / 2, c.height / 2)

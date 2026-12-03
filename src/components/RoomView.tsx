@@ -74,34 +74,34 @@ export default function RoomView() {
       <Announcer />
 
       {/* placa del proyecto */}
-      <header className="plate pointer-events-none absolute left-4 top-4 rounded-sm px-4 py-2 sm:left-6 sm:top-6">
-        <h1 className="text-base tracking-[0.28em] sm:text-lg">{PROJECT_NAME}</h1>
-        <p className="mt-0.5 font-plex text-[11px] tracking-wide text-[#a89c80]">{PROJECT_TAGLINE}</p>
+      <header className="plate pointer-events-none absolute left-4 top-4 px-3 py-1 leading-none sm:left-6 sm:top-6">
+        <h1 className="text-3xl">{PROJECT_NAME}</h1>
+        <p className="mt-1 text-lg text-phosphor-dim">{PROJECT_TAGLINE.toUpperCase()}</p>
       </header>
 
       {activeStation ? (
         <button
-          className="plate absolute right-4 top-4 rounded-sm px-4 py-2 text-xs tracking-[0.18em] hover:text-amber sm:right-6 sm:top-6"
+          className="plate absolute right-4 top-4 px-3 py-1 text-xl hover:bg-phosphor hover:text-crt sm:right-6 sm:top-6"
           onClick={() => navigate('/')}
           data-own-keys
         >
-          ESC · Volver a la sala
+          [ESC] VOLVER A LA SALA
         </button>
       ) : (
-        <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center font-plex text-[13px] text-[#c9bd9d]/80">
+        <p className="plate pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 text-xl">
           {hoveredStation
-            ? `${hoveredStation.placard} — clic para operar`
-            : 'Haz clic en un ordenador para operarlo · Tab los recorre · el interruptor AUDIO de la consola central activa el sonido'}
+            ? `> ${hoveredStation.placard}: CLIC PARA OPERAR`
+            : '> CLIC EN UN ORDENADOR PARA OPERARLO · TAB LOS RECORRE · AUDIO EN LA CONSOLA CENTRAL'}
         </p>
       )}
 
       {/* navegación por teclado: un botón por ordenador, visibles al recibir foco */}
       {!activeStation && (
-        <nav aria-label="Ordenadores de la sala" className="sr-only-focusable absolute bottom-14 left-1/2 flex -translate-x-1/2 gap-2" data-own-keys>
+        <nav aria-label="Ordenadores de la sala" className="sr-only-focusable absolute bottom-16 left-1/2 flex -translate-x-1/2 gap-2" data-own-keys>
           {stations.map((s) => (
             <button
               key={s.id}
-              className="plate rounded-sm px-3 py-1.5 text-[11px] tracking-[0.14em]"
+              className="plate px-3 py-1 text-xl focus:bg-phosphor focus:text-crt"
               onFocus={() => setHovered(s.id)}
               onBlur={() => setHovered(null)}
               onClick={() => navigate(`/t/${s.id}`)}

@@ -9,7 +9,7 @@ export function BootScreen({ fading = false }: { fading?: boolean }) {
       aria-live="polite"
     >
       <div className="text-center font-term text-phosphor">
-        <p className="font-plate text-xl tracking-[0.3em] text-bakelite">{PROJECT_NAME}</p>
+        <p className="text-4xl text-phosphor">{PROJECT_NAME}</p>
         <p className="mt-4 text-2xl">CALENTANDO TUBOS DE VACÍO<span className="animate-pulse">_</span></p>
       </div>
     </div>

@@ -12,7 +12,7 @@ import { COLORS, FONT_PLACARD, mat } from './materials'
 import { Slot } from './Slot'
 
 const label = (text: string, size = 0.016, color = '#e6dcc0') => (
-  <Text font={FONT_PLACARD} fontSize={size} color={color} anchorX="center" anchorY="middle" letterSpacing={0.05}>
+  <Text font={FONT_PLACARD} fontSize={size} color={color} anchorX="center" anchorY="middle">
     {text}
   </Text>
 )

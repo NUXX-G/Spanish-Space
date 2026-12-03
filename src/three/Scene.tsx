@@ -39,7 +39,7 @@ function Lights() {
     areas.current.forEach((a) => {
       if (!a) return
       a.color.lerp(alert ? RED : WARM, k)
-      a.intensity += ((alert ? 2.2 + Math.sin(t * 9) * 1.6 : 4.2 * base * flick) - a.intensity) * k
+      a.intensity += ((alert ? 2.2 + Math.sin(t * 9) * 1.6 : 2.6 * base * flick) - a.intensity) * k
     })
     if (key.current) key.current.intensity += ((alert ? 0.4 : 1.1 * base) - key.current.intensity) * k
     if (beacon.current) {
@@ -50,24 +50,22 @@ function Lights() {
   return (
     <>
       <hemisphereLight ref={hemi} args={['#ffe7c2', '#1c2420', 0.55]} />
-      {[-4, 0, 4].map((x, i) => (
-        <rectAreaLight
-          key={x}
-          ref={(r) => {
-            areas.current[i] = r
-          }}
-          args={['#ffe7c2', 4.2, 2.2, 1.2]}
-          position={[x, 4.7, -0.6]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        />
-      ))}
+      {/* una sola luz de área ancha para toda la fila de fluorescentes (las RectAreaLight son caras) */}
+      <rectAreaLight
+        ref={(r) => {
+          areas.current[0] = r
+        }}
+        args={['#ffe7c2', 2.6, 10, 1.6]}
+        position={[0, 4.7, -0.6]}
+        rotation={[-Math.PI / 2, 0, 0]}
+      />
       <directionalLight
         ref={key}
         position={[-3, 6, 3]}
         intensity={1.1}
         color="#ffe2b8"
         castShadow={quality === 'high'}
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-camera-left={-6}
         shadow-camera-right={6}
@@ -89,7 +87,7 @@ function Effects() {
   const quality = useMission((s) => s.quality)
   const focused = useMission((s) => s.active !== null)
   return (
-    <EffectComposer multisampling={quality === 'high' ? 4 : 0}>
+    <EffectComposer multisampling={quality === 'high' ? 2 : 0}>
       <Bloom mipmapBlur luminanceThreshold={0.85} luminanceSmoothing={0.2} intensity={focused ? 0.45 : 0.9} radius={0.7} />
       <ChromaticAberration offset={new THREE.Vector2(0.0005, 0.0004)} radialModulation={false} modulationOffset={0} />
       <Noise premultiply blendFunction={BlendFunction.SCREEN} opacity={0.05} />
@@ -124,7 +122,7 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
   return (
     <Canvas
       shadows
-      dpr={quality === 'high' ? [1, 2] : [1, 1.25]}
+      dpr={quality === 'high' ? [1, 1.5] : 1}
       camera={{ fov: 42, near: 0.05, far: 60, position: [0, 2.55, 4.6] }}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {

@@ -81,7 +81,7 @@ export function Computer({ station }: { station: Station }) {
   const setHovered = useMission((s) => s.setHovered)
   const [ready, setReady] = useState(false)
   const mode = useRef<'hi' | 'lo' | null>(null)
-  const acc = useRef(Math.random() * 0.15)
+  const acc = useRef(Math.random() * 0.25)
 
   useEffect(() => {
     void fontsReady.then(() => setReady(true))
@@ -121,7 +121,7 @@ export function Computer({ station }: { station: Station }) {
       }
     } else {
       acc.current += dt
-      if (acc.current > 1 / 7) {
+      if (acc.current > 1 / 4) {
         term.update(acc.current)
         term.render(cv.ctx)
         cv.tex.needsUpdate = true
