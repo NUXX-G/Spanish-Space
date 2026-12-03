@@ -51,7 +51,7 @@ src/three/                 escena
   crt.ts                   shader CRT y distorsión compartida con el raycast
   layout.ts                medidas y posiciones de la sala
   Slot.tsx                 sustitución por .glb desde el manifest
-src/components/            RoomView (rutas ↔ foco, teclado, HUD), DesktopOnly, Announcer (aria-live)
+src/components/            RoomView (rutas ↔ foco, teclado; sin HUD en pantalla), DesktopOnly, Announcer (aria-live)
 ```
 
 Rutas: `/#/` vista general, `/#/t/<id>` ordenador enfocado (entrando por URL, la cámara arranca ahí).
@@ -64,7 +64,7 @@ Rutas: `/#/` vista general, `/#/t/<id>` ordenador enfocado (entrando por URL, la
 - **Clics en pantalla:** `e.uv` → `distortUv` (misma fórmula que el shader) → píxel del canvas → `Terminal.pointer`. La barra de opciones guarda sus zonas en `hitZones`.
 - **Teclado:** `RoomView` escucha `keydown` y lo pasa a la terminal activa; si se usa, `pressKey` anima la tecla 3D y suena `sfx.key()`.
 - **Salida:** `print` (rápido) y `teletype` (carácter a carácter) usan una cola; cualquier tecla la vacía.
-- **Fuente:** sólo VT323 (latin), en pantallas, rótulos 3D y HUD. No hay flechas, ▲ ni caracteres de caja: no están en el subconjunto. Usa ASCII y Latin-1 (á, ñ, °, ², ·). Dibuja marcos con líneas de canvas.
+- **Fuente:** sólo VT323 (latin), en pantallas, rótulos 3D y avisos HTML. No hay flechas, ▲ ni caracteres de caja: no están en el subconjunto. Usa ASCII y Latin-1 (á, ñ, °, ², ·). Dibuja marcos con líneas de canvas.
 - **Lanzamiento:** `startLaunch()` en `src/lib/launch.ts` mueve la fase del store; las terminales la leen en `render` y pintan la cuenta atrás.
 
 ## Añadir un comando

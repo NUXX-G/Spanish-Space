@@ -26,8 +26,6 @@ type Pending = { line: Line; cps: number; shown: number }
 
 export type TerminalOptions = {
   station: Station
-  /** Muestra la barra de opciones dentro del canvas (en móvil va en HTML). */
-  optionBar?: boolean
   onExit?: () => void
   onAnnounce?: (text: string) => void
 }
@@ -36,8 +34,8 @@ const MAX_LINES = 400
 
 /**
  * Motor de CK-OS: estado de la terminal (texto, entrada, historial, apps) y
- * renderizado a un canvas 2D. No depende de React ni de Three: lo usan igual
- * el monitor 3D (como CanvasTexture) y la versión móvil (canvas a pantalla completa).
+ * renderizado a un canvas 2D, que el monitor 3D usa como CanvasTexture.
+ * No depende de React ni de Three.
  */
 export class Terminal {
   readonly station: Station
@@ -92,7 +90,7 @@ export class Terminal {
     this.lh = Math.round(fontSize * 1.02)
     this.pad = Math.round(fontSize * 0.9)
     this.headerH = Math.round(fontSize * 1.45)
-    this.barH = this.opts.optionBar === false ? 0 : Math.round(fontSize * 1.5)
+    this.barH = Math.round(fontSize * 1.5)
     this.cols = Math.max(20, Math.floor((W - this.pad * 2) / this.cw))
     this.rows = Math.max(6, Math.floor(this.contentRect().h / this.lh))
     this.dirty = true
@@ -321,12 +319,6 @@ export class Terminal {
       return true
     }
     return false
-  }
-
-  /** Para la versión móvil: sustituye la línea de entrada entera. */
-  setInput(v: string) {
-    this.input = v.toUpperCase().slice(0, this.cols - 12)
-    this.dirty = true
   }
 
   scrollBy(lines: number) {

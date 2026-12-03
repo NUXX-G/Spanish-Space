@@ -13,12 +13,11 @@ export function setTerminalHooks(h: Hooks) {
   Object.assign(hooks, h)
 }
 
-export function getTerminal(station: Station, optionBar = true): Terminal {
+export function getTerminal(station: Station): Terminal {
   let t = terminals.get(station.id)
   if (!t) {
     t = new Terminal({
       station,
-      optionBar,
       onExit: () => hooks.onExit?.(),
       onAnnounce: (s) => hooks.onAnnounce?.(s),
     })

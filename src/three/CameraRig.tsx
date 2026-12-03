@@ -6,7 +6,7 @@ import { stations } from '../lib/content'
 import { useMission } from '../store/useMission'
 import { screenPose, SCREEN } from './layout'
 
-const OVERVIEW = { pos: new THREE.Vector3(0, 2.55, 4.6), target: new THREE.Vector3(0, 1.25, -2.4) }
+const OVERVIEW = { pos: new THREE.Vector3(0, 3.45, 5.9), target: new THREE.Vector3(0, 1.6, -2.6) }
 
 type Pose = { pos: THREE.Vector3; target: THREE.Vector3 }
 
@@ -16,15 +16,15 @@ function framing(id: string, cam: THREE.PerspectiveCamera): Pose | null {
   if (!st) return null
   const { center, normal } = screenPose(st)
   const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
-  const hFit = SCREEN.h / 0.6 / (2 * tan)
+  const hFit = SCREEN.h / 0.72 / (2 * tan)
   const wFit = SCREEN.w / 0.8 / (2 * tan * cam.aspect)
   const dist = Math.max(hFit, wFit)
   const up = new THREE.Vector3(0, 1, 0)
   const pos = center
     .clone()
     .addScaledVector(normal, dist)
-    .addScaledVector(up, dist * 0.26)
-  const target = center.clone().addScaledVector(up, -SCREEN.h * 0.3)
+    .addScaledVector(up, dist * 0.12)
+  const target = center.clone().addScaledVector(up, -SCREEN.h * 0.04)
   return { pos, target }
 }
 

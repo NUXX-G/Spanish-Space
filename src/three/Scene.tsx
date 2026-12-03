@@ -150,7 +150,7 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
     <Canvas
       shadows
       dpr={quality === 'high' ? [1, 1.5] : 1}
-      camera={{ fov: 42, near: 0.05, far: 60, position: [0, 2.55, 4.6] }}
+      camera={{ fov: 42, near: 0.05, far: 60, position: [0, 3.45, 5.9] }}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping

@@ -4,11 +4,11 @@
     "name": "Nelson",
     "callsign": "NELSON",
     "role": "FLIGHT",
-    "roleTitle": "Director de lanzamiento",
+    "roleTitle": "Desarrollo, construcción y lanzamiento",
     "station": "flight",
     "placard": "FLIGHT – NELSON",
-    "specialty": "Diseño, construcción y pruebas de cohetes",
-    "bio": "Diseña, construye y prueba los cohetes junto a Yeray en Fuerteventura: estructura, motores, aviónica y software, todo entre los dos.",
+    "specialty": "Desarrollamos, construimos y lanzamos los cohetes",
+    "bio": "Desarrolla, construye y lanza los cohetes junto a Yeray en Fuerteventura: estructura, motores, aviónica y software, todo entre los dos.",
     "skills": [
       "Diseño de cohetes",
       "Motores de propelente sólido",
@@ -16,11 +16,7 @@
       "Rust / C++",
       "Impresión 3D"
     ],
-    "assignments": [
-      "Cohete V1",
-      "Motor de propelente de caramelo",
-      "Estación de tierra"
-    ],
+    "assignments": ["Cohete V1", "Motor de propelente de caramelo", "Estación de tierra"],
     "status": "EN CONSOLA",
     "photo": null
   },
@@ -29,11 +25,11 @@
     "name": "Yeray",
     "callsign": "YERAY",
     "role": "CAPCOM",
-    "roleTitle": "Comunicaciones y cuenta atrás",
+    "roleTitle": "Desarrollo, construcción y lanzamiento",
     "station": "capcom",
     "placard": "CAPCOM – YERAY",
-    "specialty": "Diseño, construcción y pruebas de cohetes",
-    "bio": "Diseña, construye y prueba los cohetes junto a Nelson en Fuerteventura: estructura, motores, aviónica y software, todo entre los dos.",
+    "specialty": "Desarrollamos, construimos y lanzamos los cohetes",
+    "bio": "Desarrolla, construye y lanza los cohetes junto a Nelson en Fuerteventura: estructura, motores, aviónica y software, todo entre los dos.",
     "skills": [
       "Diseño de cohetes",
       "Motores de propelente sólido",
@@ -41,11 +37,7 @@
       "Rust / C++",
       "Impresión 3D"
     ],
-    "assignments": [
-      "Cohete V1",
-      "Motor de propelente de caramelo",
-      "Estación de tierra"
-    ],
+    "assignments": ["Cohete V1", "Motor de propelente de caramelo", "Estación de tierra"],
     "status": "EN CONSOLA",
     "photo": null
   }

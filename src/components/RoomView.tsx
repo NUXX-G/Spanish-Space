@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { PROJECT_NAME, PROJECT_TAGLINE } from '../config'
 import { sfx } from '../lib/audio'
 import { stations } from '../lib/content'
 import { toKeyInput } from '../lib/device'
@@ -17,7 +16,6 @@ export default function RoomView() {
   const { id } = useParams()
   const navigate = useNavigate()
   const active = useMission((s) => s.active)
-  const hovered = useMission((s) => s.hovered)
   const setActive = useMission((s) => s.setActive)
   const setHovered = useMission((s) => s.setHovered)
   const [ready, setReady] = useState(false)
@@ -62,7 +60,6 @@ export default function RoomView() {
   }, [active])
 
   const activeStation = stations.find((s) => s.id === active)
-  const hoveredStation = stations.find((s) => s.id === hovered)
 
   return (
     <div className="fixed inset-0 select-none">
@@ -72,28 +69,6 @@ export default function RoomView() {
       <BootScreen fading={ready} />
       <div id="fade" />
       <Announcer />
-
-      {/* placa del proyecto */}
-      <header className="plate pointer-events-none absolute left-4 top-4 px-3 py-1 leading-none sm:left-6 sm:top-6">
-        <h1 className="text-3xl">{PROJECT_NAME}</h1>
-        <p className="mt-1 text-lg text-phosphor-dim">{PROJECT_TAGLINE.toUpperCase()}</p>
-      </header>
-
-      {activeStation ? (
-        <button
-          className="plate absolute right-4 top-4 px-3 py-1 text-xl hover:bg-phosphor hover:text-crt sm:right-6 sm:top-6"
-          onClick={() => navigate('/')}
-          data-own-keys
-        >
-          [ESC] VOLVER A LA SALA
-        </button>
-      ) : (
-        <p className="plate pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 text-xl">
-          {hoveredStation
-            ? `> ${hoveredStation.placard}: CLIC PARA OPERAR`
-            : '> CLIC EN UN ORDENADOR PARA OPERARLO · TAB LOS RECORRE · AUDIO EN LA CONSOLA CENTRAL'}
-        </p>
-      )}
 
       {/* navegación por teclado: un botón por ordenador, visibles al recibir foco */}
       {!activeStation && (
