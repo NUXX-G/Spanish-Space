@@ -105,7 +105,7 @@ export default function RoomView() {
           {stations.map((s) => (
             <button
               key={s.id}
-              className="plate px-3 py-1 text-xl focus:bg-phosphor focus:text-crt"
+              className="plate whitespace-nowrap px-3 py-1 text-xl focus:bg-phosphor focus:text-crt"
               onFocus={() => setHovered(s.id)}
               onBlur={() => setHovered(null)}
               onClick={() => navigate(`/t/${s.id}`)}
