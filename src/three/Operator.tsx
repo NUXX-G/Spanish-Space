@@ -1,16 +1,55 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useMission } from '../store/useMission'
 import { DESK_FRONT_Z } from './layout'
 import { COLORS, mat } from './materials'
 
-/** Maniquí low-poly sentado de espaldas, con cascos y micro. Respira, gira la cabeza y teclea. */
-export function Operator({ x, station, seed }: { x: number; station: string; seed: number }) {
-  const torso = useRef<THREE.Group>(null)
-  const head = useRef<THREE.Group>(null)
-  const armL = useRef<THREE.Group>(null)
-  const armR = useRef<THREE.Group>(null)
+type Rig = {
+  torso: THREE.Object3D | null
+  head: THREE.Object3D | null
+  armL: THREE.Object3D | null
+  armR: THREE.Object3D | null
+}
+
+/**
+ * Operador sentado de espaldas, con cascos y micro. Respira, gira la cabeza y teclea.
+ * Con `model` (operator.glb) anima sus nodos torso, cabeza, brazo_izq y brazo_der;
+ * si no, pinta el maniquí procedural.
+ */
+export function Operator({
+  x,
+  station,
+  seed,
+  model,
+}: {
+  x: number
+  station: string
+  seed: number
+  model?: THREE.Object3D
+}) {
+  const torso = useRef<THREE.Object3D>(null)
+  const head = useRef<THREE.Object3D>(null)
+  const armL = useRef<THREE.Object3D>(null)
+  const armR = useRef<THREE.Object3D>(null)
+  const rig = useMemo<Rig | null>(
+    () =>
+      model
+        ? {
+            torso: model.getObjectByName('torso') ?? null,
+            head: model.getObjectByName('cabeza') ?? null,
+            armL: model.getObjectByName('brazo_izq') ?? null,
+            armR: model.getObjectByName('brazo_der') ?? null,
+          }
+        : null,
+    [model],
+  )
+  if (rig) {
+    torso.current = rig.torso
+    head.current = rig.head
+    armL.current = rig.armL
+    armR.current = rig.armR
+  }
   const typing = useRef(0)
   const nextType = useRef(2 + seed)
 
@@ -42,6 +81,14 @@ export function Operator({ x, station, seed }: { x: number; station: string; see
       armR.current.rotation.x = 1.22 + typ * Math.sin(t * 19 + 1) * 0.06
     }
   })
+
+  if (model)
+    return (
+      <group position={[x, 0, DESK_FRONT_Z + 0.42]}>
+        <primitive object={model} />
+        <group name={`operator-${station}`} />
+      </group>
+    )
 
   const shirt = mat(COLORS.shirt, 0.9)
   const skin = mat(COLORS.skin, 0.75)

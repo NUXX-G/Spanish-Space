@@ -169,7 +169,7 @@ export async function gltfWire(id: string, name: string, url: string): Promise<W
   let top = root.children
   while (top.length === 1 && top[0]!.children.length > 1) top = top[0]!.children
   const parts: WirePart[] = []
-  let threshold = 30
+  let threshold = 20
   const collect = () => {
     parts.length = 0
     let total = 0
@@ -178,17 +178,32 @@ export async function gltfWire(id: string, name: string, url: string): Promise<W
       node.traverse((o) => {
         const mesh = o as import('three').Mesh
         if (!mesh.isMesh) return
-        const edges = new THREE.EdgesGeometry(mesh.geometry, threshold)
-        const pos = edges.getAttribute('position')
         const v = new THREE.Vector3()
-        for (let i = 0; i < pos.count; i++) {
-          v.fromBufferAttribute(pos, i)
-            .applyMatrix4(mesh.matrixWorld)
-            .sub(center)
-            .multiplyScalar(norm)
-          segs.push(v.x, v.y, v.z)
+        const w = new THREE.Vector3()
+        const add = (edges: import('three').BufferGeometry, filter?: () => boolean) => {
+          const pos = edges.getAttribute('position')
+          for (let i = 0; i + 1 < pos.count; i += 2) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld)
+            w.fromBufferAttribute(pos, i + 1).applyMatrix4(mesh.matrixWorld)
+            if (filter && !filter()) continue
+            v.sub(center).multiplyScalar(norm)
+            w.sub(center).multiplyScalar(norm)
+            segs.push(v.x, v.y, v.z, w.x, w.y, w.z)
+          }
+          edges.dispose()
         }
-        edges.dispose()
+        // aristas vivas
+        add(new THREE.EdgesGeometry(mesh.geometry, threshold))
+        // superficies lisas de revolución (eje Y): generatrices cada 22,5°, como en un plano
+        const step = Math.PI / 8
+        add(new THREE.EdgesGeometry(mesh.geometry, 1), () => {
+          const dy = Math.abs(w.y - v.y)
+          const dh = Math.hypot(w.x - v.x, w.z - v.z)
+          if (dy < dh * 2) return false
+          const a = Math.atan2(v.z + w.z - 2 * center.z, v.x + w.x - 2 * center.x)
+          const off = Math.abs(((a % step) + step) % step)
+          return Math.min(off, step - off) < 0.03
+        })
       })
       total += segs.length
       const nc = new THREE.Box3().setFromObject(node).getCenter(new THREE.Vector3()).sub(center)

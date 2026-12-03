@@ -9,7 +9,7 @@ import { CoffeeMug, Folder, Papers, RotaryPhone } from './Props'
 import { Slot } from './Slot'
 
 /** Mesa de consola de bakelita con elevador de instrumentos (procedural). */
-export function ConsoleDesk({ width, seed = 1 }: { width: number; seed?: number }) {
+export function ConsoleDesk({ width }: { width: number; seed?: number }) {
   const depth = 0.95
   const zc = DESK_FRONT_Z - depth / 2
   return (
@@ -57,6 +57,21 @@ export function ConsoleDesk({ width, seed = 1 }: { width: number; seed?: number 
         <mesh castShadow material={mat(COLORS.gunmetal, 0.6, 0.2)}>
           <boxGeometry args={[width, 0.2, 0.03]} />
         </mesh>
+      </group>
+    </group>
+  )
+}
+
+/**
+ * Luces de estado y palancas del panel inclinado. Van fuera del slot de la mesa
+ * para que sigan parpadeando aunque la mesa sea un .glb.
+ */
+export function ConsoleInstruments({ width, seed = 1 }: { width: number; seed?: number }) {
+  const depth = 0.95
+  const zc = DESK_FRONT_Z - depth / 2
+  return (
+    <group>
+      <group position={[0, DESK_Y + 0.78, zc - depth / 2 + 0.2]} rotation={[-0.5, 0, 0]}>
         <group position={[-width / 4, 0.02, 0.018]}>
           <IndicatorBank cols={Math.max(6, Math.floor(width * 7))} rows={3} seed={seed} />
         </group>
@@ -85,11 +100,12 @@ export function OperatorStation({ name, seed }: { name: string; seed: number }) 
   return (
     <group>
       <group position={[x, 0, 0]}>
-        <Slot name="console">
+        <Slot name="console" variant={String(list.length)}>
           <ConsoleDesk width={width} seed={seed} />
         </Slot>
-        {/* placa frontal del puesto */}
-        <group position={[0, DESK_Y - 0.17, DESK_FRONT_Z - 0.035]}>
+        <ConsoleInstruments width={width} seed={seed} />
+        {/* placa frontal del puesto (sobre las tapas del armario) */}
+        <group position={[0, DESK_Y - 0.17, DESK_FRONT_Z - 0.016]}>
           <mesh material={mat('#1c1f19', 0.35, 0.5)}>
             <boxGeometry args={[0.7, 0.08, 0.01]} />
           </mesh>
@@ -127,7 +143,7 @@ export function OperatorStation({ name, seed }: { name: string; seed: number }) 
       {list.map((st) => (
         <Computer key={st.id} station={st} />
       ))}
-      <Slot name="operator">
+      <Slot name="operator" render={(m) => <Operator x={x} station={name} seed={seed} model={m} />}>
         <Operator x={x} station={name} seed={seed} />
       </Slot>
     </group>

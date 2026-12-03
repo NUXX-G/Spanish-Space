@@ -28,7 +28,7 @@ function makeCanvas(w: number, h: number) {
 
 const screenGeo = curvedScreenGeometry(SCREEN.w, SCREEN.h)
 
-/** Carcasa CRT voluminosa (procedural). */
+/** Carcasa CRT voluminosa (procedural, si no hay monitor.glb). El frontal llega a SCREEN.front. */
 function CrtHousing() {
   return (
     <group>
@@ -39,19 +39,19 @@ function CrtHousing() {
       {/* marco de la pantalla */}
       {[
         [0, SCREEN.h / 2 + 0.018, 0.62, 0.036],
-        [0, -SCREEN.h / 2 - 0.018, 0.62, 0.036],
+        [0, -SCREEN.h / 2 - 0.05, 0.62, 0.1],
       ].map(([x, y, w, h], i) => (
-        <mesh key={i} position={[x!, SCREEN.y + y!, 0.046]} material={mat(COLORS.bakeliteDark)}>
-          <boxGeometry args={[Math.min(w!, SCREEN.w + 0.07), h!, 0.016]} />
+        <mesh key={i} position={[x!, SCREEN.y + y!, 0.059]} material={mat(COLORS.bakeliteDark)}>
+          <boxGeometry args={[Math.min(w!, SCREEN.w + 0.07), h!, 0.038]} />
         </mesh>
       ))}
       {[-1, 1].map((s) => (
         <mesh
           key={s}
-          position={[s * (SCREEN.w / 2 + 0.018), SCREEN.y, 0.046]}
+          position={[s * (SCREEN.w / 2 + 0.018), SCREEN.y, 0.059]}
           material={mat(COLORS.bakeliteDark)}
         >
-          <boxGeometry args={[0.036, SCREEN.h + 0.07, 0.016]} />
+          <boxGeometry args={[0.036, SCREEN.h + 0.07, 0.038]} />
         </mesh>
       ))}
       {/* trasera troncopiramidal */}
@@ -193,16 +193,16 @@ export function Computer({ station }: { station: Station }) {
           />
           {/* placa del puesto */}
           <mesh
-            position={[-0.08, SCREEN.y - SCREEN.h / 2 - 0.05, 0.042]}
+            position={[-0.08, SCREEN.y - SCREEN.h / 2 - 0.05, SCREEN.front + 0.002]}
             material={mat('#23261f', 0.4, 0.4)}
           >
-            <boxGeometry args={[0.3, 0.032, 0.004]} />
+            <boxGeometry args={[0.3, 0.032, 0.008]} />
           </mesh>
           <Text
             font={FONT_PLACARD}
             fontSize={0.0125}
             color="#d9cfb2"
-            position={[-0.08, SCREEN.y - SCREEN.h / 2 - 0.05, 0.045]}
+            position={[-0.08, SCREEN.y - SCREEN.h / 2 - 0.05, SCREEN.front + 0.0065]}
             anchorX="center"
             anchorY="middle"
             maxWidth={0.29}
@@ -211,7 +211,7 @@ export function Computer({ station }: { station: Station }) {
           </Text>
         </group>
         <group position={[0, 0.012, 0.25]} rotation={[0.08, 0, 0]}>
-          <Slot name="keyboard">
+          <Slot name="keyboard" render={(m) => <Keyboard station={station.id} model={m} />}>
             <Keyboard station={station.id} />
           </Slot>
         </group>

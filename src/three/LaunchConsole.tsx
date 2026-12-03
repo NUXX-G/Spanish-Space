@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { sfx } from '../lib/audio'
 import { startLaunch } from '../lib/launch'
 import { useMission, type WallMode } from '../store/useMission'
-import { ConsoleDesk } from './Console'
+import { ConsoleDesk, ConsoleInstruments } from './Console'
 import { Dial, NixieMET } from './Instruments'
 import { DESK_Y, LAUNCH_X } from './layout'
 import { COLORS, FONT_PLACARD, mat } from './materials'
@@ -192,6 +192,7 @@ export function LaunchConsole() {
       <Slot name="launch-console">
         <ConsoleDesk width={1.1} seed={5} />
       </Slot>
+      <ConsoleInstruments width={1.1} seed={5} />
       {/* panel inclinado sobre la mesa */}
       <group position={[0, DESK_Y + 0.12, -0.06]} rotation={[-0.75, 0, 0]}>
         <mesh castShadow receiveShadow material={mat(COLORS.gunmetal, 0.65, 0.2)}>

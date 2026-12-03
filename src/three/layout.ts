@@ -6,7 +6,8 @@ import type { Station } from '../lib/schemas'
 export const DESK_Y = 0.74
 export const DESK_FRONT_Z = 0.38
 export const COMPUTER_GAP = 0.74
-export const SCREEN = { w: 0.5, h: 0.375, y: 0.34, z: 0.05 }
+/** Pantalla del CRT. front: cara frontal de la carcasa (donde va la placa del puesto). */
+export const SCREEN = { w: 0.5, h: 0.375, y: 0.34, z: 0.05, front: 0.075 }
 export const WALL_Z = -6.6
 export const CONSOLE_X: Record<string, number> = { flight: -1.85, capcom: 1.85 }
 export const LAUNCH_X = 0

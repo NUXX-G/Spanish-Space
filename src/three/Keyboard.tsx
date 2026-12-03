@@ -66,8 +66,24 @@ const KEYS = place()
 const keyGeo = new THREE.BoxGeometry(1, 1, 1)
 keyGeo.translate(0, 0.5, 0)
 
-/** Teclado con teclas individuales instanciadas; la tecla pulsada baja. */
-export function Keyboard({ station }: { station: string }) {
+/** Piezas del teclado de Blender (keyboard.glb): carcasa y una tecla 1U normalizada. */
+function useKeyboardModel(model?: THREE.Object3D) {
+  return useMemo(() => {
+    if (!model) return null
+    const key = model.getObjectByName('tecla') as THREE.Mesh | undefined
+    if (!key?.isMesh) return null
+    const body = model.clone(true)
+    body.getObjectByName('tecla')?.removeFromParent()
+    return { body, geo: key.geometry, mat: key.material as THREE.Material }
+  }, [model])
+}
+
+/**
+ * Teclado con teclas individuales instanciadas; la tecla pulsada baja.
+ * Con `model` usa la carcasa y la tecla esculpida del .glb.
+ */
+export function Keyboard({ station, model }: { station: string; model?: THREE.Object3D }) {
+  const parts = useKeyboardModel(model)
   const ref = useRef<THREE.InstancedMesh>(null)
   const press = useRef(new Float32Array(KEYS.length))
   const index = useMemo(() => new Map(KEYS.map((k, i) => [k.code, i])), [])
@@ -111,6 +127,18 @@ export function Keyboard({ station }: { station: string }) {
   })
 
   const width = 16.5 * U
+  if (parts)
+    return (
+      <group>
+        <primitive object={parts.body} />
+        <instancedMesh
+          ref={ref}
+          args={[parts.geo, parts.mat, KEYS.length]}
+          position={[0, 0.008, 0]}
+          castShadow
+        />
+      </group>
+    )
   return (
     <group>
       {/* carcasa */}

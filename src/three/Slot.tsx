@@ -1,14 +1,17 @@
 import { Component, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useGLTF } from '@react-three/drei'
+import type * as THREE from 'three'
 import { asset } from '../config'
 import { loadModels } from '../lib/content'
 import type { ModelEntry, SlotName } from '../lib/schemas'
 
-let slotMap: Promise<Map<SlotName, ModelEntry>> | null = null
+const key = (slot: string, variant?: string) => `${slot}:${variant ?? ''}`
+
+let slotMap: Promise<Map<string, ModelEntry>> | null = null
 function slots() {
   slotMap ??= loadModels().then((list) => {
-    const m = new Map<SlotName, ModelEntry>()
-    for (const e of list) if (e.slot) m.set(e.slot, e)
+    const m = new Map<string, ModelEntry>()
+    for (const e of list) if (e.slot) m.set(key(e.slot, e.variant), e)
     return m
   })
   return slotMap
@@ -33,7 +36,9 @@ class GltfBoundary extends Component<
   }
 }
 
-function GltfModel({ entry }: { entry: ModelEntry }) {
+type Render = (model: THREE.Object3D) => ReactNode
+
+function GltfModel({ entry, render }: { entry: ModelEntry; render?: Render }) {
   const { scene } = useGLTF(asset(`models/${entry.file}`), false, true)
   const clone = useMemo(() => {
     const c = scene.clone(true)
@@ -43,6 +48,7 @@ function GltfModel({ entry }: { entry: ModelEntry }) {
     })
     return c
   }, [scene])
+  if (render) return <>{render(clone)}</>
   return (
     <primitive
       object={clone}
@@ -54,23 +60,38 @@ function GltfModel({ entry }: { entry: ModelEntry }) {
 }
 
 /**
- * Hueco sustituible: si public/models/manifest.json asigna un .glb a este slot,
- * se carga ese modelo; si no (o si falla), se pinta la versión procedural.
+ * Hueco sustituible: si public/models/manifest.json asigna un .glb a este slot
+ * (y variante, si se da), se carga ese modelo; si no (o si falla), se pinta la
+ * versión procedural (children).
+ * Con `render`, el modelo no se pinta tal cual: se le pasa al componente que lo
+ * anima (teclado, operador...), que usa sus piezas por nombre.
  */
-export function Slot({ name, children }: { name: SlotName; children: ReactNode }) {
+export function Slot({
+  name,
+  variant,
+  render,
+  children,
+}: {
+  name: SlotName
+  variant?: string
+  render?: Render
+  children: ReactNode
+}) {
   const [entry, setEntry] = useState<ModelEntry | null | undefined>(undefined)
   useEffect(() => {
     let alive = true
-    void slots().then((m) => alive && setEntry(m.get(name) ?? null))
+    void slots().then(
+      (m) => alive && setEntry(m.get(key(name, variant)) ?? m.get(key(name)) ?? null),
+    )
     return () => {
       alive = false
     }
-  }, [name])
+  }, [name, variant])
   if (!entry) return <>{children}</>
   return (
     <GltfBoundary fallback={children} file={entry.file}>
       <Suspense fallback={children}>
-        <GltfModel entry={entry} />
+        <GltfModel entry={entry} render={render} />
       </Suspense>
     </GltfBoundary>
   )

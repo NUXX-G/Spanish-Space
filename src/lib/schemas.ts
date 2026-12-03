@@ -78,6 +78,8 @@ export const ModelSchema = z.object({
   position: z.tuple([z.number(), z.number(), z.number()]).default([0, 0, 0]),
   description: z.string().default(''),
   slot: z.enum(SLOTS).optional(),
+  /** Variante del slot (p. ej. "3" o "2" ordenadores en `console`). */
+  variant: z.string().optional(),
 })
 export type ModelEntry = z.infer<typeof ModelSchema>
 export const ModelManifestSchema = z.object({ models: z.array(ModelSchema) })

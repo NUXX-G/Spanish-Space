@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "gen:flight": "node scripts/generate-sample-flight.ts"
+    "gen:flight": "node scripts/generate-sample-flight.ts",
+    "models": "node scripts/compress-models.mjs"
   },
   "keywords": [],
   "author": "",

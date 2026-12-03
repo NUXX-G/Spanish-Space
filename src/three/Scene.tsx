@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { PerformanceMonitor } from '@react-three/drei'
+import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import {
   Bloom,
   ChromaticAberration,
@@ -100,6 +100,44 @@ function Lights() {
   )
 }
 
+/**
+ * Entorno para reflejos: una sala virtual con los fluorescentes, la pantalla de pared
+ * y el brillo verde de los monitores. Se calcula una sola vez (frames=1).
+ */
+function RoomReflections() {
+  return (
+    <Environment resolution={256} frames={1} environmentIntensity={0.45}>
+      <color attach="background" args={['#1a1d19']} />
+      {[-4.5, -1.5, 1.5].map((z) => (
+        <Lightformer
+          key={z}
+          form="rect"
+          intensity={3}
+          color="#ffe7c2"
+          position={[0, 4.7, z]}
+          rotation-x={Math.PI / 2}
+          scale={[10, 0.6, 1]}
+        />
+      ))}
+      <Lightformer
+        form="rect"
+        intensity={1.4}
+        color="#a8d8e0"
+        position={[0, 3.05, -6.5]}
+        scale={[7.4, 3.1, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={0.8}
+        color="#4dff8c"
+        position={[0, 1.1, 0.3]}
+        rotation-y={Math.PI}
+        scale={[5, 0.5, 1]}
+      />
+    </Environment>
+  )
+}
+
 function Effects() {
   const quality = useMission((s) => s.quality)
   const focused = useMission((s) => s.active !== null)
@@ -171,6 +209,7 @@ export default function Scene({ onReady }: { onReady?: () => void }) {
         <SceneContent />
       </Suspense>
       <Lights />
+      <RoomReflections />
       <CameraRig />
       <Effects />
     </Canvas>

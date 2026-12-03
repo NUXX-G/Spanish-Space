@@ -6,7 +6,7 @@
     "date": "2026-11-15",
     "summary": "Primer cohete con ordenador de vuelo propio. RP2040 de doble núcleo: un núcleo en Rust para la adquisición de sensores y otro en C++ para la radio y el registro. GPS NEO-8M, IMU MPU-6050, AHT20 + BMP280 para temperatura y presión, y telemetría LoRa con SX1278 a 433 MHz. Cuerpo impreso en PETG.",
     "tags": ["RP2040", "Rust", "C++", "LoRa", "PETG", "GPS"],
-    "modelId": "cohete-procedural",
+    "modelId": "cohete-v1",
     "images": [],
     "specs": {
       "MCU": "RP2040 · 2 núcleos @ 133 MHz",

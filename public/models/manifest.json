@@ -1,3 +1,62 @@
 {
-  "models": []
+  "models": [
+    {
+      "id": "monitor",
+      "name": "Monitor CRT",
+      "file": "monitor.glb",
+      "slot": "monitor",
+      "description": "Generado en Blender (blender/assets/monitor.py)"
+    },
+    {
+      "id": "teclado",
+      "name": "Teclado de terminal",
+      "file": "keyboard.glb",
+      "slot": "keyboard",
+      "description": "Carcasa y tecla esculpida (blender/assets/keyboard.py)"
+    },
+    {
+      "id": "consola-3",
+      "name": "Consola de 3 puestos",
+      "file": "console-3.glb",
+      "slot": "console",
+      "variant": "3",
+      "description": "Mesa de consola (blender/assets/console.py)"
+    },
+    {
+      "id": "consola-2",
+      "name": "Consola de 2 puestos",
+      "file": "console-2.glb",
+      "slot": "console",
+      "variant": "2",
+      "description": "Mesa de consola (blender/assets/console.py)"
+    },
+    {
+      "id": "consola-central",
+      "name": "Consola de lanzamiento",
+      "file": "console-launch.glb",
+      "slot": "launch-console",
+      "description": "Mesa de la consola central (blender/assets/console.py)"
+    },
+    {
+      "id": "operador",
+      "name": "Operador y silla",
+      "file": "operator.glb",
+      "slot": "operator",
+      "description": "Operador con cascos en silla giratoria (blender/assets/operator.py)"
+    },
+    {
+      "id": "cohete-v1",
+      "name": "Cohete V1",
+      "file": "rocket.glb",
+      "slot": "rocket",
+      "description": "Cuerpo de PETG, bahía de aviónica, 4 aletas (blender/assets/rocket.py)"
+    },
+    {
+      "id": "sala",
+      "name": "Sala de control",
+      "file": "room.glb",
+      "slot": "room",
+      "description": "Suelo, paredes, techo, luminarias y fila delantera (blender/assets/room.py)"
+    }
+  ]
 }
