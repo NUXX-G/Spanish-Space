@@ -4,12 +4,12 @@ import type { z } from 'zod'
  * Valida datos con zod. Si fallan, escribe en consola un error claro con la ruta
  * del campo y devuelve el valor de reserva: nunca rompe la web.
  */
-export function validate<T extends z.ZodType>(
+export function validate<T extends z.ZodType, F = z.infer<T>>(
   schema: T,
   data: unknown,
   source: string,
-  fallback: z.infer<T>,
-): z.infer<T> {
+  fallback: F,
+): z.infer<T> | F {
   const r = schema.safeParse(data)
   if (r.success) return r.data
   const detail = r.error.issues
@@ -31,7 +31,7 @@ export function validateList<T extends z.ZodType>(
   }
   const out: z.infer<T>[] = []
   data.forEach((item, idx) => {
-    const v = validate(schema, item, `${source}[${idx}]`, null as z.infer<T>)
+    const v = validate(schema, item, `${source}[${idx}]`, null)
     if (v !== null) out.push(v)
   })
   return out

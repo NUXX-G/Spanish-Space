@@ -12,7 +12,9 @@ const telemetria: Command = {
     const flights = await loadFlightIndex()
     if (!args.length) {
       print(`${pad('ID', 22)} ${pad('FECHA', 11)} DESCRIPCIÓN`, 'inv')
-      flights.forEach((f) => print(`${pad(f.id, 22)} ${pad(f.date, 11)} ${f.name.toUpperCase()}`))
+      flights.forEach((f) => print(`${pad(f.id, 22)} ${pad(f.date, 11)} ${f.name.toUpperCase()}${f.simulated ? ' [SIMULADO]' : ''}`))
+      if (flights.length && flights.every((f) => f.simulated))
+        print('TODAVÍA NO HAY LANZAMIENTOS: ESTOS DATOS SON UNA SIMULACIÓN.', 'hi')
       if (!flights.length) print('NO HAY VUELOS EN public/flights/manifest.json', 'dim')
       print('')
       print(`TELEMETRIA <ID> PARA REPRODUCIR. EJ: TELEMETRIA ${flights[0]?.id.toUpperCase() ?? 'VUELO-01'}`, 'dim')
@@ -31,7 +33,7 @@ const telemetria: Command = {
       return
     }
     const { telemetryApp } = await import('../apps/telemetry')
-    openApp(telemetryApp(flight))
+    openApp(telemetryApp(flight, entry.simulated))
   },
 }
 export default telemetria

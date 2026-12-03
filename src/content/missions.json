@@ -21,13 +21,12 @@
     "name": "Motor de propelente de caramelo",
     "status": "FALLIDO",
     "date": "2026-09-27",
-    "summary": "Primera prueba estática de un motor de propelente de caramelo (nitrato potásico + azúcar). El grano encendió bien y dio empuje unos segundos, pero la tobera se salió de la estructura. Lección: retener la tobera con pasadores radiales, no sólo con adhesivo.",
+    "summary": "Primera prueba estática de un motor de propelente de caramelo (nitrato potásico + azúcar) en Fuerteventura. El grano encendió, pero la tobera se salió de la estructura. Lección: retener la tobera mecánicamente, no sólo con adhesivo.",
     "tags": ["Propulsión", "KNSU", "Prueba estática"],
     "images": [],
     "specs": {
       "Propelente": "KNSU (65/35)",
-      "Carcasa": "Tubo de acero",
-      "Resultado": "Tobera expulsada a ~1,8 s"
+            "Resultado": "Tobera expulsada de la estructura"
     }
   },
   {

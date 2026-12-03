@@ -5,17 +5,17 @@ tags: [propulsión, prueba estática, fallo]
 mision: motor-caramelo
 ---
 
-Encendido a las 11:42 tras dos intentos con la cerilla eléctrica. El grano prende limpio y durante **casi dos segundos** suena como tiene que sonar.
+Primera prueba estática del motor de caramelo en Fuerteventura. El grano prende y durante unos instantes suena como tiene que sonar.
 
 Luego un golpe seco: la tobera sale disparada hacia atrás y el motor se queda escupiendo llama por el extremo abierto. Nadie herido, distancia de seguridad respetada.
 
 ## Qué falló
 
 - La tobera iba sujeta sólo con adhesivo epoxi. Con la presión y el calor, el epoxi cedió.
-- No teníamos célula de carga, así que no hay curva de empuje. Sólo vídeo.
+- No teníamos célula de carga, así que no hay curva de empuje.
 
 ## Próxima vez
 
 1. Retener la tobera con **pasadores radiales** de acero.
-2. Montar la célula de carga con el HX711 y registrar a 80 Hz.
-3. Grabar a cámara lenta desde el lateral.
+2. Montar una célula de carga para medir el empuje.
+3. Grabar desde el lateral para ver qué cede primero.

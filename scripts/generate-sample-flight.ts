@@ -1,5 +1,5 @@
 /**
- * Genera un vuelo de ejemplo realista para el reproductor de telemetría.
+ * Genera un vuelo SIMULADO realista (todavía no hemos lanzado) para el reproductor de telemetría.
  * Uso: npm run gen:flight   (Node 22.6+ ejecuta TypeScript directamente)
  *
  * Perfil: motor de ~1,6 s, ascenso balístico, apogeo, paracaídas
@@ -29,9 +29,9 @@ const THRUST = 118 // N medio
 const CD_A_BODY = 0.0042 // Cd·A del cuerpo
 const CD_A_CHUTE = 0.42 // Cd·A del paracaídas
 const RHO0 = 1.225
-const LAT0 = 41.6205
-const LON0 = -4.0123
-const ALT_SITE = 845 // m sobre el nivel del mar
+const LAT0 = 28.3587
+const LON0 = -14.0537
+const ALT_SITE = 210 // m sobre el nivel del mar
 const WIND = { e: 2.6, n: 1.1 } // m/s
 
 type Sample = {
@@ -78,7 +78,7 @@ while (!landed) {
   const measured = h <= 0 && t > 2 ? G : (thrust - drag) / m + (chute ? 0 : 0)
   const shock = chute && t < apogeeT + 1.5 ? 28 * Math.exp(-(t - apogeeT - 1.2) * 12) : 0
   const altMsl = h + ALT_SITE
-  const temp = 14.2 - 0.0065 * h + noise(0.08)
+  const temp = 22.5 - 0.0065 * h + noise(0.08)
   const pressure = 1013.25 * Math.pow(1 - 2.25577e-5 * altMsl, 5.25588) + noise(0.04)
   samples.push({
     t: +t.toFixed(2),
@@ -105,11 +105,11 @@ while (!landed) {
 
 const apogee = samples.reduce((m, s) => (s.alt > m.alt ? s : m))
 const flight = {
-  id: 'vuelo-ejemplo-01',
-  name: 'Vuelo de ejemplo 01',
+  id: 'vuelo-simulado-01',
+  name: 'Vuelo simulado 01',
   date: '2026-11-29',
   missionId: 'cohete-v1',
-  site: { lat: LAT0, lon: LON0, alt: ALT_SITE, name: 'Campo de pruebas (ejemplo)' },
+  site: { lat: LAT0, lon: LON0, alt: ALT_SITE, name: 'Fuerteventura (simulado)' },
   units: { t: 's', alt: 'm', vel: 'm/s', a: 'm/s²', temp: '°C', pressure: 'hPa' },
   events: [
     { t: 0.3, label: 'DESPEGUE' },
@@ -122,7 +122,7 @@ const flight = {
 }
 
 mkdirSync(outDir, { recursive: true })
-writeFileSync(join(outDir, 'vuelo-ejemplo-01.json'), JSON.stringify(flight))
+writeFileSync(join(outDir, 'vuelo-simulado-01.json'), JSON.stringify(flight))
 console.log(
-  `vuelo-ejemplo-01.json: ${samples.length} muestras, apogeo ${apogee.alt.toFixed(1)} m a T+${apogee.t.toFixed(1)} s, duración ${t.toFixed(1)} s`,
+  `vuelo-simulado-01.json: ${samples.length} muestras, apogeo ${apogee.alt.toFixed(1)} m a T+${apogee.t.toFixed(1)} s, duración ${t.toFixed(1)} s`,
 )

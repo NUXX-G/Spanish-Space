@@ -124,7 +124,7 @@ function chart(
 }
 
 /** Reproductor de vuelo dentro del monitor, sincronizado con la pantalla de pared. */
-export function telemetryApp(flight: Flight): App {
+export function telemetryApp(flight: Flight, simulated = false): App {
   const tr = trackOf(flight)
   let time = 0
   let playing = true
@@ -205,6 +205,7 @@ export function telemetryApp(flight: Flight): App {
       const idx = indexAt(tr, time)
       const s: Sample = flight.samples[idx]!
       g.text(flight.name.toUpperCase(), x, y, 'hi')
+      if (simulated) g.text(' SIMULACIÓN ', x + (flight.name.length + 2) * g.cw, y, 'blink')
       const st = `${playing ? '> REPRODUCIENDO' : '|| PAUSA'}  x${SPEEDS[speedIdx]}`
       g.text(st, x + w - st.length * g.cw, y, playing ? 'inv' : 'fg')
 

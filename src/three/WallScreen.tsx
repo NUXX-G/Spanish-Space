@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { PerspectiveCamera, RenderTexture, Text } from '@react-three/drei'
 import * as THREE from 'three'
-import { PROJECT_NAME } from '../config'
+import { LAUNCH_SITE, PROJECT_NAME } from '../config'
 import { loadFlight, loadFlightIndex } from '../lib/content'
 import { WORLD_ROWS } from '../lib/worldmap'
 import { formatMET, useMission } from '../store/useMission'
@@ -18,7 +18,8 @@ const INK = '#bfe7e0'
 const DIM = '#3d6d6a'
 const AMBER = '#ffb347'
 
-function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, site: { lat: number; lon: number } | null, t: number) {
+function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, t: number) {
+  const site = LAUNCH_SITE
   ctx.fillStyle = '#071214'
   ctx.fillRect(0, 0, W, H)
   const mx = 40
@@ -67,7 +68,7 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, site: { 
     else ctx.lineTo(X(lon), Y(lat))
   }
   ctx.stroke()
-  if (site) {
+  {
     const sx = X(site.lon)
     const sy = Y(site.lat)
     const pulse = 12 + (t * 20) % 30
@@ -82,7 +83,8 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, site: { 
     ctx.stroke()
     ctx.fillStyle = AMBER
     ctx.font = '34px VT323, monospace'
-    ctx.fillText('CAMPO DE LANZAMIENTO', sx + 34, sy - 20)
+    ctx.fillText(site.name, sx + 34, sy - 52)
+    ctx.fillText('PRÓXIMO LANZAMIENTO: PRONTO', sx + 34, sy - 20)
     ctx.fillText(`${site.lat.toFixed(3)}N ${Math.abs(site.lon).toFixed(3)}${site.lon < 0 ? 'W' : 'E'}`, sx + 34, sy + 12)
   }
   // recuadro con la trayectoria
@@ -92,6 +94,9 @@ function drawMap(ctx: CanvasRenderingContext2D, tr: FlightTrack | null, site: { 
     ctx.fillStyle = 'rgba(7,18,20,0.92)'
     ctx.fillRect(bx, by, 520, 280)
     drawTrajectory(ctx, tr, { x: bx, y: by, w: 520, h: 280 }, useMission.getState().flightTime, 26)
+    ctx.fillStyle = AMBER
+    ctx.font = '26px VT323, monospace'
+    ctx.fillText('VUELO SIMULADO', bx + 300, by + 58)
   }
 }
 
@@ -234,7 +239,7 @@ export function WallScreen() {
     if (acc.current < 1 / 8 || wallMode === 'camera') return
     acc.current = 0
     const t = state.clock.elapsedTime
-    if (wallMode === 'map') drawMap(ctx, track, flight?.site ?? null, t)
+    if (wallMode === 'map') drawMap(ctx, track, t)
     else {
       ctx.fillStyle = '#071214'
       ctx.fillRect(0, 0, W, H)
@@ -250,7 +255,7 @@ export function WallScreen() {
     ctx.fillRect(0, 0, W, 64)
     ctx.fillStyle = '#071214'
     ctx.font = '48px VT323, monospace'
-    const title = wallMode === 'map' ? 'SEGUIMIENTO MUNDIAL' : `TRAYECTORIA · ${flight?.name.toUpperCase() ?? '---'}`
+    const title = wallMode === 'map' ? 'SEGUIMIENTO MUNDIAL' : `TRAYECTORIA · ${flight?.name.toUpperCase() ?? '---'} (SIMULACIÓN)`
     ctx.fillText(`${PROJECT_NAME}  ${title}`, 24, 46)
     const met = `MET ${formatMET(performance.now() - useMission.getState().metEpoch)}`
     ctx.fillText(met, W - 24 - ctx.measureText(met).width, 46)

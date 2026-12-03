@@ -95,7 +95,7 @@ export function houstonApp(): App {
         }
       }
       if (t > pop + 2)
-        g.text('TOBERA EXPULSADA A T+1,8 s. RETENER CON PASADORES RADIALES.', x, y + h - g.lh * 2, 'fg')
+        g.text('LA TOBERA SE SALIÓ DE LA ESTRUCTURA. PRÓXIMA VEZ: RETENCIÓN MECÁNICA.', x, y + h - g.lh * 2, 'fg')
       g.text('ESC CERRAR', x, y + h - g.lh, 'dim', g.fontSize * 0.8)
     },
   }

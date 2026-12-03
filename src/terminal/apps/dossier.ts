@@ -1,12 +1,12 @@
 import { crew, missions } from '../../lib/content'
 import type { App, Gfx } from '../types'
 
-/** Expedientes de astronauta: una ficha por página, ←/→ para cambiar. */
+/** Fichas del equipo de tierra (quienes construyen y lanzan): una por página. */
 export function dossierApp(start: number): App {
   let idx = start
   let t = 0
   return {
-    name: 'TRIPULACIÓN',
+    name: 'EQUIPO DE TIERRA',
     animated: true,
     update(dt) {
       t += dt
@@ -23,7 +23,7 @@ export function dossierApp(start: number): App {
     },
     describe: () => {
       const c = crew[idx]!
-      return `Expediente de ${c.name}, ${c.roleTitle}. ${c.specialty}. ${c.bio}`
+      return `Ficha de ${c.name}, ${c.roleTitle}. ${c.specialty}. ${c.bio}`
     },
     render(g: Gfx) {
       const c = crew[idx]
@@ -32,8 +32,8 @@ export function dossierApp(start: number): App {
       ctx.strokeStyle = pal.fg
       ctx.lineWidth = 3
       ctx.strokeRect(x, y, w, h - lh * 1.3)
-      g.text(`EXPEDIENTE ${String(idx + 1).padStart(2, '0')}/${String(crew.length).padStart(2, '0')}`, x + 16, y + 12, 'inv')
-      g.text('USO INTERNO · NO DIVULGAR', x + w - 16 - 25 * g.cw, y + 12, 'dim')
+      g.text(`FICHA DE OPERADOR ${String(idx + 1).padStart(2, '0')}/${String(crew.length).padStart(2, '0')}`, x + 16, y + 12, 'inv')
+      g.text('EQUIPO DE TIERRA', x + w - 16 - 17 * g.cw, y + 12, 'dim')
       // foto: silueta vectorial con casco de radio
       const px = x + 24
       const py = y + lh * 2
@@ -97,11 +97,11 @@ export function dossierApp(start: number): App {
         ctx.strokeRect(-130, -34, 260, 68)
         ctx.font = `${g.fontSize * 1.3}px VT323, monospace`
         ctx.fillStyle = pal.hi
-        const s = 'APTO PARA VUELO'
+        const s = 'LISTO PARA LANZAR'
         ctx.fillText(s, -ctx.measureText(s).width / 2, -g.fontSize * 0.55)
         ctx.restore()
       }
-      g.text('FLECHAS CAMBIAR EXPEDIENTE · ESC CERRAR', x, y + h - lh, 'dim', g.fontSize * 0.8)
+      g.text('FLECHAS CAMBIAR FICHA · ESC CERRAR', x, y + h - lh, 'dim', g.fontSize * 0.8)
     },
   }
 }

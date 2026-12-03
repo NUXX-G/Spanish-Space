@@ -16,7 +16,7 @@ export const OPTIONS: OptionItem[] = [
   { key: 'F2', label: 'HANGAR', command: 'HANGAR' },
   { key: 'F3', label: 'TELEMETRÍA', command: 'TELEMETRIA' },
   { key: 'F4', label: 'BITÁCORA', command: 'BITACORA' },
-  { key: 'F5', label: 'TRIPULACIÓN', command: 'TRIPULACION' },
+  { key: 'F5', label: 'EQUIPO', command: 'EQUIPO' },
   { key: 'F6', label: 'LAUNCH', command: 'LAUNCH' },
   { key: 'F9', label: 'AYUDA', command: 'HELP' },
   { key: 'F10', label: 'SALIR', command: 'EXIT' },

@@ -14,6 +14,7 @@ export function createScreensaver(program: string): Screensaver {
       return scopeSaver()
     case 'BITACORA':
       return teletypeSaver()
+    case 'EQUIPO':
     case 'TRIPULACION':
       return vitalsSaver
     default:
@@ -99,29 +100,37 @@ function teletypeSaver(): Screensaver {
 
 const vitalsSaver: Screensaver = (g) => {
   const { ctx, x, y, w, h, pal, time } = g
-  g.text('MONITOR BIOMÉDICO · TRIPULACIÓN', x, y, 'hi')
+  g.text('EQUIPO DE TIERRA · ESTADO DE CONSOLA', x, y, 'hi')
   const bandH = (h - g.lh * 2) / Math.max(1, crew.length)
   crew.forEach((c, k) => {
-    const by = y + g.lh * 1.5 + k * bandH
-    const bpm = 68 + k * 9 + Math.round(Math.sin(time * 0.3 + k) * 3)
-    g.text(`${c.role} ${c.callsign}`, x, by, 'fg')
-    g.text(`${bpm} LPM`, x + w - g.cw * 8, by, 'hi')
+    const by = y + g.lh * 1.6 + k * bandH
+    g.text(`${c.role} · ${c.name.toUpperCase()}`, x, by, 'fg')
+    g.text(c.status, x + w - c.status.length * g.cw, by, 'inv')
+    // nivel de café: baja despacio y se rellena
+    const coffee = 1 - ((time * 0.02 + k * 0.37) % 1)
+    const bw = w * 0.55
+    g.text('CAFÉ', x, by + g.lh * 1.2, 'dim')
+    ctx.strokeStyle = pal.dim
+    ctx.lineWidth = 2
+    ctx.strokeRect(x + g.cw * 6, by + g.lh * 1.25, bw, g.lh * 0.7)
+    ctx.fillStyle = pal.fg
+    ctx.fillRect(x + g.cw * 6 + 3, by + g.lh * 1.25 + 3, (bw - 6) * coffee, g.lh * 0.7 - 6)
+    g.text(`${Math.round(coffee * 100)}%`, x + g.cw * 7 + bw, by + g.lh * 1.2, coffee < 0.2 ? 'blink' : 'fg')
+    // actividad de teclado
     ctx.strokeStyle = pal.fg
-    ctx.lineWidth = 2.5
     ctx.beginPath()
-    const mid = by + bandH * 0.55
-    for (let i = 0; i <= 200; i++) {
-      const u = i / 200
-      const t = (time * (bpm / 60) - (1 - u) * 3 + k * 0.37) % 1
-      const ph = t < 0 ? t + 1 : t
-      const v =
-        ph > 0.1 && ph < 0.13 ? -0.25 : ph >= 0.13 && ph < 0.16 ? 1 : ph >= 0.16 && ph < 0.19 ? -0.45 : ph > 0.35 && ph < 0.45 ? 0.15 : 0
+    const mid = by + g.lh * 2.9
+    for (let i = 0; i <= 120; i++) {
+      const u = i / 120
+      const tt = time * 2 - (1 - u) * 6 + k * 3
+      const v = Math.max(0, Math.sin(tt * 1.3) + Math.sin(tt * 4.1) * 0.4) * (Math.sin(tt * 17) * 0.5 + 0.5)
       const px = x + u * w
-      const py = mid - v * bandH * 0.32
+      const py = mid - v * g.lh * 0.6
       if (i === 0) ctx.moveTo(px, py)
       else ctx.lineTo(px, py)
     }
     ctx.stroke()
+    g.text('TECLEO', x, mid + 4, 'dim', g.fontSize * 0.7)
   })
 }
 

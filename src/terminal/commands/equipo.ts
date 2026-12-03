@@ -3,15 +3,15 @@ import { dossierApp } from '../apps/dossier'
 import { normalize } from '../text'
 import type { Command } from '../types'
 
-const tripulacion: Command = {
-  name: 'TRIPULACION',
-  aliases: ['CREW', 'EQUIPO'],
-  usage: 'TRIPULACION [nombre]',
-  summary: 'Expedientes de la tripulación',
+const equipo: Command = {
+  name: 'EQUIPO',
+  aliases: ['TRIPULACION', 'CREW'],
+  usage: 'EQUIPO [nombre]',
+  summary: 'Fichas del equipo de tierra',
   complete: () => crew.map((c) => c.id),
   run({ openApp, print }, args) {
     if (!crew.length) {
-      print('NO HAY TRIPULACIÓN EN src/content/crew.json', 'hi')
+      print('NO HAY EQUIPO EN src/content/crew.json', 'hi')
       return
     }
     const q = normalize(args.join(' '))
@@ -19,4 +19,4 @@ const tripulacion: Command = {
     openApp(dossierApp(start))
   },
 }
-export default tripulacion
+export default equipo

@@ -1,12 +1,13 @@
 {
   "flights": [
     {
-      "id": "vuelo-ejemplo-01",
-      "name": "Vuelo de ejemplo 01",
-      "file": "vuelo-ejemplo-01.json",
+      "id": "vuelo-simulado-01",
+      "name": "Vuelo simulado 01",
+      "file": "vuelo-simulado-01.json",
       "date": "2026-11-29",
       "missionId": "cohete-v1",
-      "description": "Vuelo simulado generado con scripts/generate-sample-flight.ts. Sustitúyelo por un vuelo real."
+      "simulated": true,
+      "description": "SIMULACIÓN: aún no hemos lanzado. Generado con scripts/generate-sample-flight.ts; se sustituirá por el primer vuelo real desde Fuerteventura."
     }
   ]
 }

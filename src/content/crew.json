@@ -4,14 +4,24 @@
     "name": "Nelson",
     "callsign": "NELSON",
     "role": "FLIGHT",
-    "roleTitle": "Director de vuelo",
+    "roleTitle": "Director de lanzamiento",
     "station": "flight",
     "placard": "FLIGHT – NELSON",
-    "specialty": "Aviónica y software de vuelo",
-    "bio": "Diseña la electrónica de a bordo y escribe el firmware del ordenador de vuelo. Decide cuándo se lanza y cuándo se aborta.",
-    "skills": ["Rust", "C++", "RP2040", "Diseño de PCB", "Impresión 3D"],
-    "assignments": ["Cohete V1", "Estación de tierra"],
-    "status": "EN SERVICIO",
+    "specialty": "Diseño, construcción y pruebas de cohetes",
+    "bio": "Diseña, construye y prueba los cohetes junto a Yeray en Fuerteventura: estructura, motores, aviónica y software, todo entre los dos.",
+    "skills": [
+      "Diseño de cohetes",
+      "Motores de propelente sólido",
+      "Aviónica RP2040",
+      "Rust / C++",
+      "Impresión 3D"
+    ],
+    "assignments": [
+      "Cohete V1",
+      "Motor de propelente de caramelo",
+      "Estación de tierra"
+    ],
+    "status": "EN CONSOLA",
     "photo": null
   },
   {
@@ -19,14 +29,24 @@
     "name": "Yeray",
     "callsign": "YERAY",
     "role": "CAPCOM",
-    "roleTitle": "Comunicador de cápsula",
+    "roleTitle": "Comunicaciones y cuenta atrás",
     "station": "capcom",
     "placard": "CAPCOM – YERAY",
-    "specialty": "Propulsión y pruebas en banco",
-    "bio": "Prepara los motores, monta el banco de pruebas y lleva la voz en la cuenta atrás. Mantiene la bitácora al día.",
-    "skills": ["Propelente KNSU", "Bancos de empuje", "LoRa", "Mecanizado", "Logística de campo"],
-    "assignments": ["Motor de propelente de caramelo", "Cohete V1"],
-    "status": "EN SERVICIO",
+    "specialty": "Diseño, construcción y pruebas de cohetes",
+    "bio": "Diseña, construye y prueba los cohetes junto a Nelson en Fuerteventura: estructura, motores, aviónica y software, todo entre los dos.",
+    "skills": [
+      "Diseño de cohetes",
+      "Motores de propelente sólido",
+      "Aviónica RP2040",
+      "Rust / C++",
+      "Impresión 3D"
+    ],
+    "assignments": [
+      "Cohete V1",
+      "Motor de propelente de caramelo",
+      "Estación de tierra"
+    ],
+    "status": "EN CONSOLA",
     "photo": null
   }
 ]

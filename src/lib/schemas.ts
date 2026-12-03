@@ -83,6 +83,8 @@ export const FlightEntrySchema = z.object({
   date: z.string(),
   missionId: z.string().optional(),
   description: z.string().default(''),
+  /** true si es una simulación (todavía no hay vuelos reales). */
+  simulated: z.boolean().default(false),
 })
 export type FlightEntry = z.infer<typeof FlightEntrySchema>
 export const FlightManifestSchema = z.object({ flights: z.array(FlightEntrySchema) })
