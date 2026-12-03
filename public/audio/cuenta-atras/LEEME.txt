@@ -1,0 +1,11 @@
+Voz de la cuenta atrás del lanzamiento.
+
+Grabad vuestra voz (con el móvil vale) y dejad aquí estos archivos .mp3:
+
+  10.mp3  9.mp3  8.mp3  7.mp3  6.mp3  5.mp3  4.mp3  3.mp3  2.mp3  1.mp3
+  ignicion.mp3   (se oye en el cero)
+  despegue.mp3   (se oye al despegar)
+
+Cada uno con solo la palabra, sin silencio al principio y de menos de 1 segundo
+(salvo "despegue", que puede durar más). La web les pone filtro de radio y los
+reproduce justo en su segundo. Si falta alguno, en ese segundo solo suena el pitido.

@@ -3,7 +3,7 @@ import { useGLTF, useProgress } from '@react-three/drei'
 import { asset, PROJECT_NAME, PROJECT_TAGLINE } from '../config'
 import { loadModels } from '../lib/content'
 import { fontsReady } from '../terminal/host'
-import { setSoundEnabled, sfx } from '../lib/audio'
+import { preloadVoices, setSoundEnabled, sfx } from '../lib/audio'
 import { useMission } from '../store/useMission'
 
 /** Nombre de cada modelo en el registro de arranque. */
@@ -49,6 +49,7 @@ export function LoadingScreen({ sceneReady = false }: { sceneReady?: boolean }) 
   useEffect(() => {
     void preloadModels().then(setFiles)
     void fontsReady.then(() => setFonts(true))
+    void preloadVoices(asset('audio/cuenta-atras/'))
     const t = window.setTimeout(() => setTimedOut(true), 30000)
     return () => window.clearTimeout(t)
   }, [])
@@ -122,8 +123,11 @@ export function LoadingScreen({ sceneReady = false }: { sceneReady?: boolean }) 
       <div className="loader-crt absolute inset-0" />
       <div className="relative mx-auto flex h-full max-w-6xl flex-col px-10 py-8">
         <header className="flex items-baseline justify-between border-b border-phosphor-dim pb-2 text-2xl">
-          <span>{PROJECT_NAME} · CONTROL DE MISIÓN</span>
-          <span className="text-phosphor-dim">{PROJECT_TAGLINE.toUpperCase()}</span>
+          <span>CONTROL DE MISIÓN</span>
+          {/* el nombre del proyecto aparece solo aquí, una vez y en pequeño */}
+          <span className="text-base text-phosphor-dim">
+            {PROJECT_NAME} · {PROJECT_TAGLINE.toUpperCase()}
+          </span>
         </header>
 
         <div className="grid flex-1 grid-cols-[1fr_auto] items-center gap-16">
@@ -234,17 +238,6 @@ function Rocket({ fuel, phase }: { fuel: number; phase: Phase }) {
           <path d="M80 196 V252" />
           <path d="M70 250 L66 268 H94 L90 250" />
         </g>
-        <text
-          x="80"
-          y="170"
-          fill="#5dfc94"
-          fontSize="11"
-          textAnchor="middle"
-          transform="rotate(-90 80 170)"
-          fontFamily="VT323"
-        >
-          SPACE Ñ
-        </text>
         {/* llama */}
         {phase === 'launch' && (
           <g className="loader-flame">

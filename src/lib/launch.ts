@@ -3,20 +3,6 @@ import { sfx } from './audio'
 
 let timers: number[] = []
 
-const WORDS = [
-  'cero',
-  'uno',
-  'dos',
-  'tres',
-  'cuatro',
-  'cinco',
-  'seis',
-  'siete',
-  'ocho',
-  'nueve',
-  'diez',
-]
-
 /** Lanza la secuencia completa. Devuelve false si ya había una en curso. */
 export function startLaunch(): boolean {
   const s = useMission.getState()
@@ -31,14 +17,14 @@ export function startLaunch(): boolean {
     at(10 - i, () => {
       useMission.getState().setLaunch('countdown', i)
       sfx.beep(i === 0 ? 1320 : 880, i === 0 ? 0.6 : 0.16)
-      sfx.say(i === 0 ? 'ignición' : WORDS[i]!)
+      sfx.voice(i === 0 ? 'ignicion' : String(i))
     })
   }
   at(10.6, () => {
     useMission.getState().setLaunch('liftoff')
     useMission.getState().setWallMode('camera')
     sfx.rumble(7)
-    sfx.say('despegue')
+    sfx.voice('despegue')
   })
   at(18, () => {
     useMission.getState().setLaunch('trajectory')

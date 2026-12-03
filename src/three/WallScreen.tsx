@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { PerspectiveCamera, RenderTexture, Text } from '@react-three/drei'
 import * as THREE from 'three'
-import { LAUNCH_SITE, PROJECT_NAME } from '../config'
+import { LAUNCH_SITE } from '../config'
 import { loadFlight, loadFlightIndex } from '../lib/content'
 import { WORLD_ROWS } from '../lib/worldmap'
 import { formatMET, useMission } from '../store/useMission'
@@ -303,7 +303,7 @@ export function WallScreen() {
       wallMode === 'map'
         ? 'SEGUIMIENTO MUNDIAL'
         : `TRAYECTORIA · ${flight?.name.toUpperCase() ?? '---'} (SIMULACIÓN)`
-    ctx.fillText(`${PROJECT_NAME}  ${title}`, 24, 46)
+    ctx.fillText(title, 24, 46)
     const met = `MET ${formatMET(performance.now() - useMission.getState().metEpoch)}`
     ctx.fillText(met, W - 24 - ctx.measureText(met).width, 46)
     tex.needsUpdate = true
@@ -329,7 +329,7 @@ export function WallScreen() {
           anchorX="center"
           anchorY="middle"
         >
-          {`${PROJECT_NAME} · CONTROL DE MISIÓN`}
+          CONTROL DE MISIÓN
         </Text>
       </Slot>
       {wallMode === 'camera' ? (

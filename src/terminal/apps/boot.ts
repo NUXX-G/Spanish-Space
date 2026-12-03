@@ -1,4 +1,3 @@
-import { PROJECT_NAME } from '../../config'
 import type { App, Gfx } from '../types'
 import type { Terminal } from '../Terminal'
 
@@ -42,7 +41,7 @@ function asciiBanner(text: string, cols: number): string[] {
 export function bootApp(term: Terminal, done: () => void): App {
   let t = 0
   let finished = false
-  const banner = asciiBanner(PROJECT_NAME, Math.min(term.cols - 2, 66))
+  const banner = asciiBanner('CK-OS', Math.min(term.cols - 2, 66))
   const script: [number, string, 'fg' | 'dim' | 'hi'][] = [
     [0.0, 'CK-OS BIOS REV 1.0   (C) 1966-2026 TALLER DE COHETERÍA', 'hi'],
     [0.25, `PUESTO ${term.station.placard}`, 'dim'],

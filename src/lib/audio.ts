@@ -75,6 +75,51 @@ function tone(
 
 let lastTick = 0
 
+/** Clips de voz de la cuenta atrás: 10 … 1, ignicion, despegue. */
+export const VOICE_CLIPS = [
+  '10',
+  '9',
+  '8',
+  '7',
+  '6',
+  '5',
+  '4',
+  '3',
+  '2',
+  '1',
+  'ignicion',
+  'despegue',
+]
+const voices = new Map<string, AudioBuffer>()
+const RADIO_CURVE = (() => {
+  const n = 1024
+  const k = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const x = (i / (n - 1)) * 2 - 1
+    k[i] = Math.tanh(x * 2.2) / Math.tanh(2.2)
+  }
+  return k
+})()
+
+/**
+ * Carga y decodifica las grabaciones de la cuenta atrás (si existen). Se llama en la
+ * pantalla de carga, así en el lanzamiento ya están en memoria y no hay retraso.
+ */
+export async function preloadVoices(base: string) {
+  const decoder = new OfflineAudioContext(1, 1, 44100)
+  await Promise.all(
+    VOICE_CLIPS.map(async (clip) => {
+      try {
+        const res = await fetch(`${base}${clip}.mp3`)
+        if (!res.ok || !(res.headers.get('content-type') ?? '').includes('audio')) return
+        voices.set(clip, await decoder.decodeAudioData(await res.arrayBuffer()))
+      } catch {
+        // sin grabación: la cuenta atrás va solo con pitidos
+      }
+    }),
+  )
+}
+
 export const sfx = {
   /** Pasar el ratón por encima de un ordenador: clic suave de relé. */
   hover() {
@@ -165,13 +210,31 @@ export const sfx = {
     src.connect(f).connect(g).connect(master)
     src.start()
   },
-  say(text: string) {
-    if (!enabled || !('speechSynthesis' in window)) return
-    const u = new SpeechSynthesisUtterance(text)
-    u.lang = 'es-ES'
-    u.rate = 1.05
-    u.pitch = 0.8
-    window.speechSynthesis.speak(u)
+  /**
+   * Voz grabada (public/audio/cuenta-atras/<clip>.mp3), con filtro de radio.
+   * Se reproduce con Web Audio, ya decodificada: suena en el instante exacto.
+   * Si no hay grabación, no suena nada (no se usa voz sintética).
+   */
+  voice(clip: string) {
+    const c = ac()
+    const buf = voices.get(clip)
+    if (!c || !master || !buf) return false
+    const src = c.createBufferSource()
+    src.buffer = buf
+    const hp = c.createBiquadFilter()
+    hp.type = 'highpass'
+    hp.frequency.value = 320
+    const lp = c.createBiquadFilter()
+    lp.type = 'lowpass'
+    lp.frequency.value = 3400
+    const drive = c.createWaveShaper()
+    drive.curve = RADIO_CURVE
+    const g = c.createGain()
+    g.gain.value = 1.4
+    src.connect(hp).connect(lp).connect(drive).connect(g).connect(master)
+    src.start()
+    burst(3000, 1, 0.06, 0.05) // squelch de radio
+    return true
   },
 }
 
@@ -225,6 +288,5 @@ export function setSoundEnabled(on: boolean) {
     hum = null
     if (chatterTimer) window.clearTimeout(chatterTimer)
     chatterTimer = null
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   }
 }

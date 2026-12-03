@@ -1,4 +1,3 @@
-import { PROJECT_NAME } from '../config'
 import type { Station } from '../lib/schemas'
 import { formatMET, useMission } from '../store/useMission'
 import { commandNames, findCommand } from './registry'
@@ -603,7 +602,6 @@ export class Terminal {
     ctx.lineWidth = 4
     ctx.strokeRect(x + 6, y + 6, w - 12, h - 12)
     g.text('SECUENCIA DE LANZAMIENTO', x + 30, y + 26, 'inv')
-    g.text(PROJECT_NAME, x + w - 30 - PROJECT_NAME.length * this.cw, y + 26, 'hi')
     const size = phase === 'countdown' ? big : big * 0.45
     ctx.font = `${size}px VT323, monospace`
     const tw = ctx.measureText(label).width
