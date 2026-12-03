@@ -16,6 +16,7 @@ Web del proyecto de cohetería amateur de Nelson y Yeray (Fuerteventura). Sala d
 - Todavía no hay lanzamientos reales. Todo vuelo de ejemplo va marcado `simulated: true` y se muestra como SIMULACIÓN.
 - No inventar datos (horas, alcances, empujes). Si hace falta un ejemplo, marcarlo como ejemplo.
 - Sólo PC. En móvil o sin WebGL se muestra `DesktopOnly` (aviso en estilo terminal). No hay versión móvil.
+- El README es la presentación del proyecto (registro de proyectos de cohetería y aeroespacial, enlace a la web). La guía de mantenimiento (añadir misiones, vuelos, modelos, comandos, slots) está en `.guia.md`: actualízala ahí, no en el README.
 
 ## Stack
 
