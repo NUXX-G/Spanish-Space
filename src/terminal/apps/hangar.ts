@@ -143,7 +143,7 @@ export function hangarApp(entry: ModelEntry | null): App {
         ctx.fillText('ESCALA 1:8', cx - 30, view.y + view.h * 0.95)
       }
       if (error) g.text(error, x, y + h - lh * 2.2, 'blink')
-      const hint = '←→↑↓/ARRASTRAR GIRAR · B PLANO · E DESPIECE · R AUTO · ESC'
+      const hint = 'FLECHAS/ARRASTRAR GIRAR · B PLANO · E DESPIECE · R AUTO · ESC'
       if (bp) {
         ctx.fillStyle = BP.text
         ctx.font = `${g.fontSize * 0.8}px VT323, monospace`

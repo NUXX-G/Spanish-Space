@@ -101,7 +101,7 @@ export function dossierApp(start: number): App {
         ctx.fillText(s, -ctx.measureText(s).width / 2, -g.fontSize * 0.55)
         ctx.restore()
       }
-      g.text('←/→ CAMBIAR EXPEDIENTE · ESC CERRAR', x, y + h - lh, 'dim', g.fontSize * 0.8)
+      g.text('FLECHAS CAMBIAR EXPEDIENTE · ESC CERRAR', x, y + h - lh, 'dim', g.fontSize * 0.8)
     },
   }
 }
