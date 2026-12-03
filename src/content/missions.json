@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cohete-v1",
+    "name": "Cohete V1",
+    "status": "EN CONSTRUCCIÓN",
+    "date": "2026-11-15",
+    "summary": "Primer cohete con ordenador de vuelo propio. RP2040 de doble núcleo: un núcleo en Rust para la adquisición de sensores y otro en C++ para la radio y el registro. GPS NEO-8M, IMU MPU-6050, AHT20 + BMP280 para temperatura y presión, y telemetría LoRa con SX1278 a 433 MHz. Cuerpo impreso en PETG.",
+    "tags": ["RP2040", "Rust", "C++", "LoRa", "PETG", "GPS"],
+    "modelId": "cohete-procedural",
+    "images": [],
+    "specs": {
+      "MCU": "RP2040 · 2 núcleos @ 133 MHz",
+      "Navegación": "GPS NEO-8M + IMU MPU-6050",
+      "Ambiente": "AHT20 + BMP280",
+      "Radio": "SX1278 LoRa 433 MHz",
+      "Estructura": "PETG impreso"
+    }
+  },
+  {
+    "id": "motor-caramelo",
+    "name": "Motor de propelente de caramelo",
+    "status": "FALLIDO",
+    "date": "2026-09-27",
+    "summary": "Primera prueba estática de un motor de propelente de caramelo (nitrato potásico + azúcar). El grano encendió bien y dio empuje unos segundos, pero la tobera se salió de la estructura. Lección: retener la tobera con pasadores radiales, no sólo con adhesivo.",
+    "tags": ["Propulsión", "KNSU", "Prueba estática"],
+    "images": [],
+    "specs": {
+      "Propelente": "KNSU (65/35)",
+      "Carcasa": "Tubo de acero",
+      "Resultado": "Tobera expulsada a ~1,8 s"
+    }
+  },
+  {
+    "id": "estacion-tierra",
+    "name": "Estación de tierra",
+    "status": "DISEÑO",
+    "date": "2026-12-01",
+    "summary": "Software de escritorio en Rust con egui que recibe los paquetes LoRa, los decodifica, los guarda y los pinta en tiempo real. También exporta el vuelo al formato JSON que entiende esta web.",
+    "tags": ["Rust", "egui", "LoRa", "Software"],
+    "images": [],
+    "specs": {
+      "Lenguaje": "Rust",
+      "Interfaz": "egui / eframe",
+      "Enlace": "SX1278 por USB-serie"
+    }
+  }
+]

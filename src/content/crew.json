@@ -1,0 +1,32 @@
+[
+  {
+    "id": "nelson",
+    "name": "Nelson",
+    "callsign": "NELSON",
+    "role": "FLIGHT",
+    "roleTitle": "Director de vuelo",
+    "station": "flight",
+    "placard": "FLIGHT – NELSON",
+    "specialty": "Aviónica y software de vuelo",
+    "bio": "Diseña la electrónica de a bordo y escribe el firmware del ordenador de vuelo. Decide cuándo se lanza y cuándo se aborta.",
+    "skills": ["Rust", "C++", "RP2040", "Diseño de PCB", "Impresión 3D"],
+    "assignments": ["Cohete V1", "Estación de tierra"],
+    "status": "EN SERVICIO",
+    "photo": null
+  },
+  {
+    "id": "yeray",
+    "name": "Yeray",
+    "callsign": "YERAY",
+    "role": "CAPCOM",
+    "roleTitle": "Comunicador de cápsula",
+    "station": "capcom",
+    "placard": "CAPCOM – YERAY",
+    "specialty": "Propulsión y pruebas en banco",
+    "bio": "Prepara los motores, monta el banco de pruebas y lleva la voz en la cuenta atrás. Mantiene la bitácora al día.",
+    "skills": ["Propelente KNSU", "Bancos de empuje", "LoRa", "Mecanizado", "Logística de campo"],
+    "assignments": ["Motor de propelente de caramelo", "Cohete V1"],
+    "status": "EN SERVICIO",
+    "photo": null
+  }
+]

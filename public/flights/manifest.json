@@ -1,0 +1,12 @@
+{
+  "flights": [
+    {
+      "id": "vuelo-ejemplo-01",
+      "name": "Vuelo de ejemplo 01",
+      "file": "vuelo-ejemplo-01.json",
+      "date": "2026-11-29",
+      "missionId": "cohete-v1",
+      "description": "Vuelo simulado generado con scripts/generate-sample-flight.ts. Sustitúyelo por un vuelo real."
+    }
+  ]
+}

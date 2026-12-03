@@ -1,0 +1,7 @@
+[
+  { "id": "fido", "placard": "FIDO · MISIONES", "station": "flight", "slot": 0, "defaultProgram": "MISIONES", "phosphor": "green" },
+  { "id": "telmu", "placard": "TELMU · TELEMETRÍA", "station": "flight", "slot": 1, "defaultProgram": "TELEMETRIA", "phosphor": "green" },
+  { "id": "booster", "placard": "BOOSTER · HANGAR", "station": "flight", "slot": 2, "defaultProgram": "HANGAR", "phosphor": "amber" },
+  { "id": "gnc", "placard": "GNC · BITÁCORA", "station": "capcom", "slot": 0, "defaultProgram": "BITACORA", "phosphor": "amber" },
+  { "id": "surgeon", "placard": "SURGEON · TRIPULACIÓN", "station": "capcom", "slot": 1, "defaultProgram": "TRIPULACION", "phosphor": "green" }
+]
